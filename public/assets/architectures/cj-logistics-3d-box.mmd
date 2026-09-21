@@ -1,0 +1,34 @@
+flowchart TB
+ subgraph Joffline["학습 · 모델 준비"]
+  direction LR
+  Jtrain["① 직접 만든 라벨<br/>윤곽 · 8개 꼭짓점"] --> Jweights[("학습 후 ONNX 저장<br/>검출 · 수량 · 크기 모델")]
+ end
+ subgraph Jobserve["CCTV에서 공통 관측 추출"]
+  direction LR
+  Jvideo["MP4 영상"] --> Jdetect["YOLO11l-seg / pose<br/>윤곽 · 꼭짓점"] --> Jscale["② 레일 폭 62.3cm<br/>위치별 단위 환산"] --> Jtrack["박스 추적<br/>IoU · 레일 방향"]
+ end
+ subgraph Jcountpath["수량 추정"]
+  direction LR
+  Jcountfeat["31차원 영상 특징<br/>검출 · 확대 · 역방향 추적"] --> Jcount["Ridge<br/>박스 수 N"]
+ end
+ subgraph Jsizepath["크기 추정"]
+  direction LR
+  Jsizefeat["27차원 박스 특징<br/>윤곽 · 시차 · 꼭짓점"] --> Jsize["③ Huber+GBR / TabM<br/>규모 · 축 비율 복원"]
+ end
+ Joffline -.->|로컬 모델 로드| Jobserve
+ Jobserve -->|영상 전체 통계| Jcountpath
+ Jobserve -->|박스별 관측과 단위 보정| Jsizepath
+ Jcountpath --> Jjoin["부피순 정렬 · N개로 조정<br/>result.json: 박스별 크기 cm"]
+ Jsizepath --> Jjoin
+ class Jvideo input
+ class Jweights store
+ class Jtrain,Jscale,Jsize focus
+ class Jjoin output
+
+classDef default fill:#ffffff,stroke:#bac5c9,color:#253740,stroke-width:1.3px,rx:7,ry:7
+classDef input fill:#f1f4f8,stroke:#b4c0cf,color:#2b3d55,rx:7,ry:7
+classDef store fill:#eef3fb,stroke:#a4b6cd,color:#314a6e
+classDef focus fill:#eaf3ed,stroke:#648a76,color:#234b35,stroke-width:1.8px,rx:7,ry:7
+classDef documented fill:#faf5e9,stroke:#b69e67,color:#695630,stroke-width:1.5px,stroke-dasharray:6 4,rx:7,ry:7
+classDef output fill:#eaf1f7,stroke:#7d9eae,color:#204455,stroke-width:1.6px,rx:7,ry:7
+

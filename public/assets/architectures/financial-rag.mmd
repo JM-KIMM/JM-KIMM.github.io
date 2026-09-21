@@ -1,0 +1,27 @@
+flowchart TB
+ subgraph Fprep["지식 베이스 구축 · 사전 처리"]
+  direction LR
+  Fdocs["법령 · 보안 문서<br/>PDF / TIFF / Wiki"] --> Fclean["① OCR · 문서 정제<br/>청크 + 출처"] --> Fembed["Arctic Embed<br/>벡터 정규화"] --> Fdb[("FAISS 인덱스<br/>10,913개 청크")]
+ end
+ subgraph Fquery["질문 입력 · 검색과 근거 선별"]
+  direction LR
+  Faug["원문 + 증강 질문<br/>질문별 벡터 생성"] --> Fsearch["후보 검색<br/>쿼리별 최대 50개"] --> Ffilter["코사인 ≥ 0.5<br/>병합 · 중복 제거"] --> Frank["② BGE 재정렬<br/>≥ 0.85 · 최대 5개"]
+ end
+ subgraph Fgen["답변 생성"]
+  direction LR
+  Fprompt["③ 유형별 프롬프트<br/>질문 + 선별 근거"] --> Fllm["A.X-4.0-Light<br/>최대 16,384토큰"] --> Fout["객관식: 선택지 번호<br/>주관식: 간결한 문장"]
+ end
+ Fprep -->|FAISS 검색 인덱스| Fquery
+ Fquery -->|질문 + 최종 근거 문단| Fgen
+ class Fdocs,Faug input
+ class Fdb store
+ class Fclean,Frank,Fprompt focus
+ class Fout output
+
+classDef default fill:#ffffff,stroke:#bac5c9,color:#253740,stroke-width:1.3px,rx:7,ry:7
+classDef input fill:#f1f4f8,stroke:#b4c0cf,color:#2b3d55,rx:7,ry:7
+classDef store fill:#eef3fb,stroke:#a4b6cd,color:#314a6e
+classDef focus fill:#eaf3ed,stroke:#648a76,color:#234b35,stroke-width:1.8px,rx:7,ry:7
+classDef documented fill:#faf5e9,stroke:#b69e67,color:#695630,stroke-width:1.5px,stroke-dasharray:6 4,rx:7,ry:7
+classDef output fill:#eaf1f7,stroke:#7d9eae,color:#204455,stroke-width:1.6px,rx:7,ry:7
+

@@ -1,0 +1,29 @@
+flowchart TB
+    Sraw["스미싱 사례 + 정상 문자"] --> Sdata[("① 한국어 문자 데이터셋<br/>18,270건 · 정답 라벨")]
+    Sdata --> Sexp["② GPT-4o 설명 생성<br/>문맥 · 사칭 · 행동 유도 근거"]
+    subgraph Strain["모델 학습"]
+      Sclassify["분류 학습<br/>CNN / FastText / KcELECTRA"]
+      Sexo["EXAONE 미세조정<br/>문자 + 라벨 + 설명"]
+    end
+    Sdata -->|문자 · 라벨| Sclassify
+    Sdata -->|문자 · 라벨| Sexo
+    Sexp -->|설명 데이터| Sexo
+    Stest["평가 문자"] --> Sinfer["각 모델의 예측"]
+    Sclassify --> Sinfer
+    Sexo --> Sinfer
+    Szero["제로샷 비교<br/>ChatGPT / Gemini"] --> Sinfer
+    Sinfer --> Seval["③ 분류 지표 비교<br/>Accuracy · Macro F1"]
+    Sinfer --> Sreview["설명 출력 확인<br/>판단 근거가 드러나는지 검토"]
+    Seval --> Sout["벤치마크 결과 · 논문"]
+    Sreview --> Sout
+    class Sraw,Stest input
+    class Sdata,Sexp,Seval focus
+    class Sout output
+
+classDef default fill:#ffffff,stroke:#bac5c9,color:#253740,stroke-width:1.3px,rx:7,ry:7
+classDef input fill:#f1f4f8,stroke:#b4c0cf,color:#2b3d55,rx:7,ry:7
+classDef store fill:#eef3fb,stroke:#a4b6cd,color:#314a6e
+classDef focus fill:#eaf3ed,stroke:#648a76,color:#234b35,stroke-width:1.8px,rx:7,ry:7
+classDef documented fill:#faf5e9,stroke:#b69e67,color:#695630,stroke-width:1.5px,stroke-dasharray:6 4,rx:7,ry:7
+classDef output fill:#eaf1f7,stroke:#7d9eae,color:#204455,stroke-width:1.6px,rx:7,ry:7
+

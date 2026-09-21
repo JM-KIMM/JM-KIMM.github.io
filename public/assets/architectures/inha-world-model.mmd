@@ -1,0 +1,29 @@
+flowchart TB
+ subgraph Itrain["학습 · 16GB GPU"]
+  direction LR
+  Idata["학습 영상 · 액션"] --> Ilatent[("VAE 잠재 사전 계산<br/>104,828개 창")] --> Itune["Cosmos 본체 동결<br/>LoRA · 액션 임베더 학습"] --> Ickpt[("② 체크포인트 선택<br/>95,500회 샘플 노출")]
+ end
+ subgraph Iinput["추론 입력 · 영상과 액션의 시간축 정렬"]
+  direction LR
+  Iimage["초기 프레임 1장"] --> Ivae["VAE 인코딩<br/>첫 잠재 프레임 고정"]
+  Icommands["16 × 6 관절 명령"] --> Iaction["① 정규화 · 재배열<br/>16 × 6 → 4 × 24"] --> Iembed["액션 임베더<br/>시간 임베딩 · adaLN"]
+ end
+ subgraph Iinfer["미래 영상 생성"]
+  direction LR
+  Imodel["Cosmos-Predict2.5-2B<br/>학습한 LoRA 적용"] --> Isample["③ FlowUniPC 30스텝<br/>오토가이던스 0.6"] --> Iout["VAE 디코딩 → MP4<br/>16프레임 · 6fps"]
+ end
+ Itrain ~~~ Iinput
+ Itrain -.->|학습 가중치 로드| Iinfer
+ Iinput -->|초기 상태 + 액션 조건| Iinfer
+ class Idata,Iimage,Icommands input
+ class Ilatent store
+ class Iaction,Ickpt,Isample focus
+ class Iout output
+
+classDef default fill:#ffffff,stroke:#bac5c9,color:#253740,stroke-width:1.3px,rx:7,ry:7
+classDef input fill:#f1f4f8,stroke:#b4c0cf,color:#2b3d55,rx:7,ry:7
+classDef store fill:#eef3fb,stroke:#a4b6cd,color:#314a6e
+classDef focus fill:#eaf3ed,stroke:#648a76,color:#234b35,stroke-width:1.8px,rx:7,ry:7
+classDef documented fill:#faf5e9,stroke:#b69e67,color:#695630,stroke-width:1.5px,stroke-dasharray:6 4,rx:7,ry:7
+classDef output fill:#eaf1f7,stroke:#7d9eae,color:#204455,stroke-width:1.6px,rx:7,ry:7
+

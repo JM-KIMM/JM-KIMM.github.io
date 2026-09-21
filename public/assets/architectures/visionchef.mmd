@@ -1,0 +1,32 @@
+flowchart TB
+ subgraph Crequest["입력과 요청 처리"]
+  direction LR
+  Cinput["재료 · 질문<br/>현재 조리 단계"] --> Capi["FastAPI<br/>재료 확인 /ask"]
+ end
+ subgraph Cretrieve["보유 재료로 레시피 검색"]
+  direction LR
+  Cnorm["재료명 정규화"] --> Cdb[("ChromaDB 검색<br/>bge-m3 벡터")]
+  Cdb --> Crag["① 재료 조건 필터<br/>활용 수 · 유사도 정렬"] --> Ccache[("서버 메모리<br/>레시피 · 대화 이력")]
+ end
+ subgraph Cagent["대화 · 도구 실행"]
+  direction LR
+  Cllm["로컬 A.X-4.0-Light<br/>질문 + 맥락 + 도구 규칙"] --> Cguard["② 도구 호출 검증<br/>허용 이름 · 인자 범위"] --> Ctool["검색 · 타이머<br/>단계 이동 · 자막"]
+  Ctool -->|실행 결과 · 최대 3회| Cllm
+  Cfallback["③ 영상 요청 보완<br/>첫 응답에 호출 누락"] -.-> Cguard
+ end
+ Crequest -->|재료 변경 시 검색| Cretrieve
+ Crequest -->|질문 · 조리 단계| Cagent
+ Cretrieve -->|레시피 · 대화 맥락| Cagent
+ Cagent -->|답변 · 영상 · 도구 실행 결과| Cout["React 화면 · 음성 응답"]
+ class Cinput input
+ class Cdb,Ccache store
+ class Crag,Cguard,Cfallback focus
+ class Cout output
+
+classDef default fill:#ffffff,stroke:#bac5c9,color:#253740,stroke-width:1.3px,rx:7,ry:7
+classDef input fill:#f1f4f8,stroke:#b4c0cf,color:#2b3d55,rx:7,ry:7
+classDef store fill:#eef3fb,stroke:#a4b6cd,color:#314a6e
+classDef focus fill:#eaf3ed,stroke:#648a76,color:#234b35,stroke-width:1.8px,rx:7,ry:7
+classDef documented fill:#faf5e9,stroke:#b69e67,color:#695630,stroke-width:1.5px,stroke-dasharray:6 4,rx:7,ry:7
+classDef output fill:#eaf1f7,stroke:#7d9eae,color:#204455,stroke-width:1.6px,rx:7,ry:7
+

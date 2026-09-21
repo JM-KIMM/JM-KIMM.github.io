@@ -36,6 +36,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check project details
+        run: npm run test:details
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 

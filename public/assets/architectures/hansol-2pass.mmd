@@ -1,0 +1,30 @@
+flowchart TB
+ subgraph Hretrieve["공개 코드 · QA 검색"]
+  direction LR
+  Hdata["학습 QA<br/>사고 정보 · 대책"] --> Hdb[("ko-sbert 임베딩<br/>FAISS 인덱스")] --> Hsearch["① 유사 사례 검색<br/>입력 사고로 상위 3개"]
+ end
+ subgraph Hpublic["공개 코드 · 답변 생성"]
+  direction LR
+  Hprompt["사고 질문 + 검색 근거<br/>대책 중심 프롬프트"] --> Hfirst["③ VARCO 8B<br/>1차 답변 생성"] --> Hcsv["submission.csv"]
+ end
+ subgraph Hrecord["프로젝트 기록의 2차 생성 · 공개 진입점에 미연결"]
+  direction LR
+  Hcontext["원문 · 검색 근거<br/>1차 답변"] -.-> Hqwen["② Qwen2.5-14B-Instruct-1M<br/>필요한 대책을 다시 정리"] -.-> Hfinal["최종 대책 문장"]
+ end
+ Hretrieve -->|사고 질문 + 검색 근거| Hpublic
+ Hpublic -.->|1차 답변| Hrecord
+ Hretrieve -.->|원문 · 검색 근거 유지| Hrecord
+ class Hdata input
+ class Hdb store
+ class Hsearch,Hfirst focus
+ class Hqwen,Hcontext,Hfinal documented
+ class Hcsv output
+ style Hrecord fill:#fcfaf5,stroke:#c8b78d,stroke-dasharray:6 4
+
+classDef default fill:#ffffff,stroke:#bac5c9,color:#253740,stroke-width:1.3px,rx:7,ry:7
+classDef input fill:#f1f4f8,stroke:#b4c0cf,color:#2b3d55,rx:7,ry:7
+classDef store fill:#eef3fb,stroke:#a4b6cd,color:#314a6e
+classDef focus fill:#eaf3ed,stroke:#648a76,color:#234b35,stroke-width:1.8px,rx:7,ry:7
+classDef documented fill:#faf5e9,stroke:#b69e67,color:#695630,stroke-width:1.5px,stroke-dasharray:6 4,rx:7,ry:7
+classDef output fill:#eaf1f7,stroke:#7d9eae,color:#204455,stroke-width:1.6px,rx:7,ry:7
+

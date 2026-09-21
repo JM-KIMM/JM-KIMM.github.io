@@ -11,6 +11,7 @@ import postcss from 'postcss'
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
 try {
   const { caseStudies } = await vite.ssrLoadModule('/src/data/caseStudies.ts')
+  const { architectures } = await vite.ssrLoadModule('/src/data/architectures.ts')
   const { projects } = await vite.ssrLoadModule('/src/data/projects.ts')
   const { default: ProjectPage } = await vite.ssrLoadModule('/src/pages/ProjectPage.tsx')
   const { default: ProjectCard } = await vite.ssrLoadModule('/src/components/ProjectCard.tsx')
@@ -21,6 +22,7 @@ try {
   const { default: ActivitiesPage } = await vite.ssrLoadModule('/src/pages/ActivitiesPage.tsx')
   assert.equal(projects.length, 7)
   assert.deepEqual(Object.keys(caseStudies).sort(), projects.map(p => p.slug).sort())
+  assert.deepEqual(Object.keys(architectures).sort(), projects.map(p => p.slug).sort())
   assert.deepEqual(projects.map(p => p.sortKey), projects.map(p => p.sortKey).sort().reverse())
 
   function checkResource(url) {
@@ -40,7 +42,7 @@ try {
     const used = []
     if (study.overviewFigure) { assert(!project.videoId); used.push(study.overviewFigure) }
     for (const decision of study.decisions) {
-      for (const field of ['title', 'situation', 'approach', 'expectation', 'outcome']) assert(decision[field]?.trim(), `${project.slug}: missing ${field}`)
+      for (const field of ['title', 'situation', 'reason', 'approach', 'expectation', 'outcome']) assert(decision[field]?.trim(), `${project.slug}: missing ${field}`)
       assert(['design', 'experiment'].includes(decision.basis))
       assert(decision.implementation.length > 0)
       checkResource(decision.source.url)
@@ -57,21 +59,39 @@ try {
       }
     }
     for (const resource of study.resources) checkResource(resource.url)
+    assert(study.verification?.trim())
+    const architecture = architectures[project.slug]
+    const diagramPath = `assets/architectures/${project.slug}.svg`
+    checkResource(diagramPath)
+    checkResource(`assets/architectures/${project.slug}.download.svg`)
+    const diagramSvg = readFileSync(path.join('public', diagramPath), 'utf8')
+    assert(!diagramSvg.includes('base64,'), 'Inline diagram should use the shared font')
+    for (const focus of architecture.focus) {
+      assert(study.decisions[focus.decision], `Missing decision for ${project.slug}/${focus.node}`)
+      assert(diagramSvg.includes(`id="flowchart-${focus.node}-`), `Missing SVG focus node ${focus.node}`)
+      if (focus.source) checkResource(focus.source.url)
+    }
+    for (const source of architecture.sources) checkResource(source.url)
     const html = renderRoute(project.slug)
     assert.equal((html.match(/<h1\b/g) || []).length, 1)
     assert(html.includes(project.detailTitle))
-    assert(html.includes('DECISION TRAIL'))
+    assert(html.includes('문제와 해결 과정'))
+    assert(html.includes('이 방법을 선택한 이유'))
+    assert(html.indexOf('id="architecture"') < html.indexOf('id="decisions"'))
+    assert.equal((html.match(/data-architecture=/g) || []).length, 1)
     assert.equal((html.match(/class="detail-decision"/g) || []).length, study.decisions.length)
-    assert.equal((html.match(/<figure\b/g) || []).length, study.figures.length)
+    const visibleFigures = study.figures.filter(figure => figure.kind !== 'image' || figure.presentation !== 'diagram')
+    assert.equal((html.match(/<figure\b/g) || []).length, visibleFigures.length + 1)
     assert.equal((html.match(/<details\b/g) || []).length, study.decisions.length)
     assert(!/NEXT PROJECT|CARRIED FORWARD|30초|정교하지만 틀린 계측기/.test(html))
+    assert(!/ELI5|5 tools|흐름 재생|남은 과제 기록|면접 전 검토|interview-review/.test(html))
     if (project.videoId) {
       assert.equal((html.match(/youtube-nocookie.com\/embed\//g) || []).length, 1)
       assert.equal((html.match(/id="detail-demo"/g) || []).length, 1)
       const videoPosition = html.indexOf('youtube-nocookie.com/embed/')
       if (study.followUp) {
-        assert(videoPosition > html.indexOf('class="detail-flow"'), 'Follow-up service must come after the research process')
-        assert(videoPosition > html.indexOf('class="detail-followup"'))
+        assert(videoPosition > html.indexOf('id="results"'), 'Follow-up service must come after the research process')
+        assert(videoPosition > html.indexOf('class="detail-preview detail-followup"'))
       } else assert(videoPosition < html.indexOf('class="detail-decisions"'))
     }
     for (const anchor of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert(anchor[0].includes('rel="noreferrer"'))
@@ -87,14 +107,14 @@ try {
   const research = caseStudies['undergraduate-research-smishing']
   assert(research.lede.includes('논문'))
   assert.equal(research.flow.at(-1).title, '논문 작성')
-  assert(research.followUp.description.includes('5명이'))
+  assert(research.followUp.description.includes('연구 이후 5인 팀'))
   assert(!research.ownershipNote.includes('데모'))
   assert(renderRoute('undergraduate-research-smishing').includes('연구 진행'))
   const hansol = caseStudies['hansol-2pass']
   assert(hansol.decisions[0].approach.includes('Qwen2.5-14B-Instruct-1M'))
-  assert(hansol.decisions[0].approach.includes('사고 입력과 RAG 문서도 함께'))
+  assert(hansol.decisions[0].approach.includes('사고 입력·검색 문서·중간 결과'))
   assert(hansol.limitations.some(s => s.includes('실제 제출 입력이 100만 토큰이었다는 의미는 아닙니다')))
-  assert(caseStudies['inha-world-model'].decisions[1].situation.includes('목적함수·샘플러·조건 표현·추론 설정을 유지'))
+  assert(caseStudies['inha-world-model'].figures.find(f => f.id === 'training').note.includes('목적함수·샘플러·조건 표현·추론 설정을 유지'))
 
   const css = readFileSync('src/styles.css', 'utf8')
   const detailCss = readFileSync('src/styles/project-detail.css', 'utf8')

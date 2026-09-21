@@ -1,0 +1,27 @@
+flowchart TB
+ subgraph Eoffline["분석 노트북 · 지표 산출"]
+  direction LR
+  Eraw["월별 행정동 데이터"] --> Ederive["① 비율 · 밀도 지표<br/>파생지표 23개 · 표준화"] --> Eweight["② PCA 가중치 채택<br/>종합지수 · K-means"] --> Ecsv[("지표 · 군집 CSV")]
+ end
+ subgraph Eserve["데이터 제공 · 지역 선택"]
+  direction LR
+  Egeo[("행정동 경계<br/>GeoJSON")] --> Eapi["FastAPI 데이터 API<br/>records / clusters / geojson"] --> Eui["지도 · 지표 대시보드<br/>월 · 행정동 선택"]
+ end
+ subgraph Eexplain["선택 지역 해설"]
+  direction LR
+  Epayload["③ 화면에서 근거 JSON 구성<br/>종합지수 · 상대 수준"] --> Eprompt["POST /api/explain<br/>서버 프롬프트 구성"] --> Ellm["로컬 A.X-4.0-Light"] --> Eout["해설 표시<br/>강점 · 약점 · 해석"]
+ end
+ Eoffline -->|산출한 지표 · 군집 CSV| Eserve
+ Eserve -->|선택한 지역의 지표| Eexplain
+ class Eraw input
+ class Ecsv,Egeo store
+ class Ederive,Eweight,Epayload focus
+ class Eout output
+
+classDef default fill:#ffffff,stroke:#bac5c9,color:#253740,stroke-width:1.3px,rx:7,ry:7
+classDef input fill:#f1f4f8,stroke:#b4c0cf,color:#2b3d55,rx:7,ry:7
+classDef store fill:#eef3fb,stroke:#a4b6cd,color:#314a6e
+classDef focus fill:#eaf3ed,stroke:#648a76,color:#234b35,stroke-width:1.8px,rx:7,ry:7
+classDef documented fill:#faf5e9,stroke:#b69e67,color:#695630,stroke-width:1.5px,stroke-dasharray:6 4,rx:7,ry:7
+classDef output fill:#eaf1f7,stroke:#7d9eae,color:#204455,stroke-width:1.6px,rx:7,ry:7
+
