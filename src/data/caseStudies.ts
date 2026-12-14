@@ -15,7 +15,7 @@ export type CaseDecision = {
 export type CaseFigure = {
   id: string
   title: string
-  caption: string
+  caption?: string
   source: CaseSource
 } & (
   | { kind: 'image'; image: string; alt: string; presentation?: 'diagram' | 'document' | 'frame' }
@@ -109,8 +109,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "kind": "image",
         "image": "assets/mois/summary-result.png",
         "title": "의견조회 요약 결과",
-        "alt": "의견조회 요약 결과 화면. 빈 검토 양식 한 개를 제외하고 법령안 한 건의 요약을 완료했습니다. 미리보기에서 내용을 확인한 뒤 엑셀로 내려받을 수 있습니다.",
-        "caption": "빈 검토 양식 한 개를 제외하고 법령안 한 건의 요약을 완료했습니다. 미리보기에서 내용을 확인한 뒤 엑셀로 내려받을 수 있습니다. (중간보고 16쪽)",
+        "alt": "의견조회 요약 결과 화면",
         "source": {
           "title": "화면 HTML",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/law-summary/templates/index.html"
@@ -121,8 +120,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "kind": "image",
         "image": "assets/mois/summary-progress.png",
         "title": "첨부자료 분석 진행 상황",
-        "alt": "첨부자료 분석 진행 상황 화면. 처리 중인 공문과 첨부파일, 경과 시간과 완료 건수를 표시합니다.",
-        "caption": "처리 중인 공문과 첨부파일, 경과 시간과 완료 건수를 표시합니다. (중간보고 16쪽)",
+        "alt": "첨부자료 분석 진행 상황 화면",
         "source": {
           "title": "화면 HTML",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/law-summary/templates/index.html"
@@ -149,8 +147,7 @@ export const caseStudies: Record<string, CaseStudy> = {
             "2026. 7. 27."
           ]
         ],
-        "note": "중간보고 14쪽의 시연 결과를 줄여 옮겼습니다.",
-        "caption": "관련 처리 방식은 공개 구현 안내에서 확인할 수 있습니다.",
+        "note": "같은 공문에 담긴 두 개정안에 공통 제출기한을 적용하고, 개정 취지는 법령별로 나눴습니다.",
         "source": {
           "title": "공개 구현 안내",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/law-summary/README.md"
@@ -171,8 +168,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     "lede": "규제를 담은 조문도 이번 개정에서는 표현만 바뀔 수 있습니다. BERT로 조문 자체의 규제 확률을 계산하고, LLM으로 바뀐 문구가 권리나 의무에 미치는 영향을 검토했습니다.",
     "ownershipNote": "신구조문의 변경 부분을 추출하고, 분류 확률과 행정규제 판단기준을 연결해 검토 의견의 근거를 보여주는 인턴 과제에 참여했습니다.",
     "problem": "규제 조문이 들어 있는 개정안이라도 이번에 바뀐 부분이 규제를 신설하거나 강화했는지는 별도 검토가 필요합니다. 실무자는 신구조문대비표의 차이를 읽고, 행정규제 판단기준의 해당 항목을 찾아 검토란에 이유를 적었습니다.",
-    "result": "근로기준법 시연에서 문구가 동일한 조문과 구제신청 기한이 짧아진 가상 개정안을 구별했습니다. 변경 위치와 검토 의견을 같은 화면에 두어 담당자가 근거를 따라갈 수 있게 했습니다.",
-    "verification": "평가에 사용한 전체 조문의 69.7%인 21,930건을 자동 확정했고, 확정 건의 정확도는 94.2%였습니다. 아래 경계 분석은 규제 확률 5~20% 표본만을 대상으로 했습니다. 규제 누락률은 실제 규제 41건을, 추가 검토 비율은 비규제 259건을 기준으로 계산했습니다.",
+    "result": "가상 개정안에서 구제신청 기한을 3개월에서 1개월로 줄인 조문은 권리 행사 기간이 짧아져 심사 대상 의견을 냈습니다. 문구가 그대로인 조문은 검토에서 제외했습니다.",
+    "verification": "평가에 사용한 전체 조문의 69.7%인 21,930건을 자동 확정했고, 확정 건의 정확도는 94.2%였습니다. 규제 확률 5~20% 구간에서는 실제 규제 41건 중 8건을 놓쳤고, 비규제 259건 중 124건을 추가 검토로 넘겼습니다.",
     "architectureIntro": "규제 조문이 들어 있는 개정안이라도 이번에 바뀐 부분이 규제를 신설하거나 강화했는지는 별도 검토가 필요합니다. 실무자는 신구조문대비표의 차이를 읽고, 행정규제 판단기준의 해당 항목을 찾아 검토란에 이유를 적었습니다.",
     "decisions": [
       {
@@ -234,8 +231,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "kind": "image",
         "image": "assets/mois/review-result.png",
         "title": "현행 조문과 가상 개정안 비교",
-        "alt": "현행 조문과 가상 개정안 비교 화면. 구제신청 기한이 3개월에서 1개월로 바뀐 부분과 심사 의견, 담당자가 확인할 판단기준을 한 화면에 표시합니다.",
-        "caption": "구제신청 기한이 3개월에서 1개월로 바뀐 부분과 심사 의견, 담당자가 확인할 판단기준을 한 화면에 표시합니다. (중간보고 34쪽)",
+        "alt": "현행 조문과 가상 개정안 비교 화면",
         "source": {
           "title": "판단 과정 코드",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/patches/two_agent_workflow.py"
@@ -246,8 +242,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "kind": "image",
         "image": "assets/mois/review-trace.png",
         "title": "조문별 판단 경로",
-        "alt": "조문별 판단 경로 화면. 시연 조문의 분류 확률은 14%였습니다. 화면에서 변경 방향과 AI 심사 의견이 최종 결과에 반영된 경로를 따라갈 수 있습니다.",
-        "caption": "시연 조문의 분류 확률은 14%였습니다. 화면에서 변경 방향과 AI 심사 의견이 최종 결과에 반영된 경로를 따라갈 수 있습니다. (중간보고 36쪽)",
+        "alt": "조문별 판단 경로 화면",
         "source": {
           "title": "판단 과정 코드",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/patches/two_agent_workflow.py"
@@ -274,8 +269,7 @@ export const caseStudies: Record<string, CaseStudy> = {
             "권리 행사 기간 단축 · 대상 의견, 사람 판단 필요"
           ]
         ],
-        "note": "중간보고 37쪽의 가상 개정 시연입니다.",
-        "caption": "관련 처리 방식은 공개 구현 안내에서 확인할 수 있습니다.",
+        "note": "근로기준법을 바탕으로 구성한 가상 개정 사례입니다.",
         "source": {
           "title": "공개 구현 안내",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/README.md"
@@ -302,8 +296,7 @@ export const caseStudies: Record<string, CaseStudy> = {
             "47.9%"
           ]
         ],
-        "note": "카카오뱅크 포트폴리오 11쪽의 평가 기록. 자동 확정 정확도와는 평가 대상이 다릅니다.",
-        "caption": "누락 위험과 담당자 재검토 부담을 함께 살펴보기 위해 실제 규제 여부에 따라 구분했습니다.",
+        "note": "규제 누락률과 추가 검토 비율은 각각 실제 규제와 비규제 표본을 기준으로 계산했습니다.",
         "source": {
           "title": "공개 구현 안내",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/README.md"
@@ -325,7 +318,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     "ownershipNote": "등록규제 목록의 인용 표기를 정리하고, 공식 출처에서 찾은 조문과 검토가 필요한 행을 기존 엑셀에 반영하는 과제에 참여했습니다.",
     "problem": "정비 대상 등록규제 11,844건의 목록에는 법령과 조례 이름, 조항 번호가 있었지만 본문 칸은 비어 있었습니다. 담당자는 각 행마다 상위법과 자치법규를 따로 검색해야 했고, 똑같은 숫자 표기도 항 번호인지 가지조문인지에 따라 전혀 다른 본문을 가리킬 수 있었습니다.",
     "result": "시연 목록의 상위법과 조례 본문을 기존 엑셀 양식에 채웠습니다. 원문을 확인한 조항은 보존하고, 조회가 어려운 조항에는 짧은 사유와 검토 표시를 남겼습니다.",
-    "verification": "중간보고의 입력·출력 비교에서는 공동주택관리법, 동두천시 공동주택관리 조례, 포천시 도시계획 조례의 조회 결과를 확인할 수 있습니다. 11,844건은 전체 정비 대상의 규모이며 중간보고에는 전체 목록의 처리 완료 건수가 제시되지 않았습니다.",
+    "verification": "정비 대상 11,844건 가운데 시연용 목록 29건을 처리했습니다. 동두천시 조례의 ‘제25조 1’은 제25조 제1항으로 해석해 감사 요청에 관한 본문을 채웠습니다.",
     "architectureIntro": "정비 대상 등록규제 11,844건의 목록에는 법령과 조례 이름, 조항 번호가 있었지만 본문 칸은 비어 있었습니다. 담당자는 각 행마다 상위법과 자치법규를 따로 검색해야 했고, 똑같은 숫자 표기도 항 번호인지 가지조문인지에 따라 전혀 다른 본문을 가리킬 수 있었습니다.",
     "decisions": [
       {
@@ -386,8 +379,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "kind": "image",
         "image": "assets/mois/lookup-progress.png",
         "title": "현행 조문 일괄 조회",
-        "alt": "현행 조문 일괄 조회 화면. 시연 목록 29건 중 7건을 처리한 시점입니다. 현재 조회 중인 행과 예상 남은 시간을 함께 보여줍니다.",
-        "caption": "시연 목록 29건 중 7건을 처리한 시점입니다. 현재 조회 중인 행과 예상 남은 시간을 함께 보여줍니다. (중간보고 50쪽)",
+        "alt": "현행 조문 일괄 조회 화면",
         "source": {
           "title": "화면 HTML",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawgo/web/templates/index.html"
@@ -398,8 +390,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "kind": "image",
         "image": "assets/mois/lookup-result.png",
         "title": "정비한 엑셀 내려받기",
-        "alt": "정비한 엑셀 내려받기 화면. 시연 목록 29건의 처리가 끝난 화면입니다. 법령별 본문과 수정사항을 원래 양식에 반영한 파일을 내려받습니다.",
-        "caption": "시연 목록 29건의 처리가 끝난 화면입니다. 법령별 본문과 수정사항을 원래 양식에 반영한 파일을 내려받습니다. (중간보고 50쪽)",
+        "alt": "정비한 엑셀 내려받기 화면",
         "source": {
           "title": "화면 HTML",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawgo/web/templates/index.html"
@@ -431,8 +422,7 @@ export const caseStudies: Record<string, CaseStudy> = {
             "허가를 받지 않아도 되는 경미한 행위"
           ]
         ],
-        "note": "중간보고 48쪽의 실행 사례를 바탕으로 조문 주제를 요약했습니다.",
-        "caption": "관련 처리 방식은 공개 구현 안내에서 확인할 수 있습니다.",
+        "note": "조회 결과는 조문별 핵심 내용으로 줄여 표기했습니다.",
         "source": {
           "title": "공개 구현 안내",
           "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawgo/README.md"
@@ -702,7 +692,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         "alt": "박스·레일 분할과 꼭짓점으로 계산한 가로·세로·높이 추론 결과",
         "presentation": "frame",
         "title": "분할과 꼭짓점 기반 크기 측정",
-        "caption": "왼쪽은 분할 결과와 원거리 재탐지 영역, 오른쪽은 꼭짓점을 이용한 변 길이 계산 결과입니다. 학습용 정답 라벨이 아닌 모델 추론 화면입니다.",
         "source": {
           "title": "알고리즘 해설",
           "url": "docs/cj-algorithm-note.html#s5"
@@ -830,7 +819,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         "alt": "음성으로 사과 써는 영상을 요청하고 검색 결과를 표시하는 발표 화면",
         "presentation": "document",
         "title": "음성 요청과 도구 실행",
-        "caption": "영상 요청을 받은 뒤 검색 도구를 호출하고 결과를 화면에 표시한 시연입니다.",
         "source": {
           "title": "VisionChef 발표 자료",
           "url": "docs/visionchef-presentation.pdf"
@@ -902,7 +890,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "situation": "군집 번호와 표준화된 점수만으로는 비전문가가 지역의 특성을 이해하기 어렵습니다. 그렇다고 LLM에 계산까지 맡기면 화면의 수치와 해설이 달라질 수 있습니다.",
         "approach": "분석 노트북에서 지표를 산출하고 CSV로 저장했습니다. 서버가 이 데이터를 제공하면 웹 화면은 선택한 행정동의 종합지수·세부지표·상대 수준을 JSON으로 구성합니다. 서버는 이 JSON과 해석 규칙을 프롬프트에 넣어 로컬 A.X-4.0-Light를 호출합니다.",
         "expectation": "분석 과정을 유지하면서 통계 용어를 직접 해석하지 않아도 수치의 의미를 이해할 수 있게 돕고자 했습니다.",
-        "outcome": "지도와 지표 비교, 로컬 LLM 해설을 한 화면에 연결했습니다. 사용자는 선택한 지역의 수치와 그에 대한 설명을 함께 확인할 수 있습니다.",
+        "outcome": "선택한 행정동의 지표를 지도와 로컬 LLM에 함께 전달해 해설이 참조하는 수치와 지도에 표시되는 값을 일치시켰습니다.",
         "implementation": [
           "분석 노트북에서 지표 산출 후 CSV 저장",
           "웹 화면에서 선택 행정동의 해설용 JSON 구성",
@@ -941,7 +929,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         "alt": "성남시 행정동 지도와 선택 지역의 지표 비교 화면",
         "presentation": "frame",
         "title": "선택한 지역의 분석 지표",
-        "caption": "지역을 선택하면 지수와 유형, 세부 지표를 비교할 수 있습니다. 자연어 해설 기능은 시연 영상에서 확인할 수 있습니다.",
         "source": {
           "title": "대시보드 코드",
           "url": "https://github.com/JM-KIMM/seongnam"
@@ -1086,7 +1073,6 @@ export const caseStudies: Record<string, CaseStudy> = {
         "alt": "GPT-4o 설명 생성 구조와 정상·스미싱 사례 비교표",
         "presentation": "document",
         "title": "라벨링 기준과 설명 생성",
-        "caption": "Fig. 2에는 스미싱 관련 지식을 활용한 설명 생성 과정을, Table 1에는 같은 유형의 정상·스미싱 사례를 정리했습니다.",
         "source": {
           "title": "연구 논문",
           "url": "docs/smishing-paper.pdf#page=3"
@@ -1134,7 +1120,6 @@ export const caseStudies: Record<string, CaseStudy> = {
           ]
         ],
         "note": "Accuracy와 Macro F1은 높을수록 좋습니다. 논문 Table 2의 결과이며 모델별 학습·평가 조건은 원문에 따릅니다.",
-        "caption": "분류 성능을 비교한 결과입니다. 생성된 설명의 정확성이나 사용자 이해도를 측정한 수치는 아닙니다.",
         "source": {
           "title": "연구 논문",
           "url": "docs/smishing-paper.pdf#page=4"
@@ -1304,7 +1289,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         "situation": "제출에 필요한 내용은 재발 방지 대책과 향후 조치였지만, 생성 모델은 서론이나 배경·원인 분석을 덧붙일 수 있었습니다. 관련 자료를 충분히 읽게 하는 것과 필요한 형식으로 답하게 하는 것은 따로 다뤄야 했습니다.",
         "approach": "최종 프롬프트에 포함할 내용과 제외할 문구를 명시했습니다. 재발 방지 대책과 향후 조치에 집중하고, 서론·배경·원인 분석과 불필요한 도입 문구는 제외하도록 지시했습니다.",
         "expectation": "중간 출력에서는 근거를, 최종 출력에서는 내용과 형식을 확인하도록 점검 대상을 나누려 했습니다.",
-        "outcome": "최종 답변의 내용과 형식을 제한하는 지침을 적용했습니다. 해당 출력 지침은 공개된 rag_chain.py에서도 확인할 수 있습니다.",
+        "outcome": "최종 답변에서 사고 배경과 원인 설명을 덜어내고 재발 방지 대책과 후속 조치에 집중하도록 출력 형식을 정했습니다.",
         "implementation": [
           "서론·배경·원인 분석을 제외하도록 명시",
           "대책과 향후 조치만 출력하도록 지침 구성",

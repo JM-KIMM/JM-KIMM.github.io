@@ -7,7 +7,7 @@ export const contentHref = (url: string) => /^https?:\/\//.test(url) ? url : `${
 export default function ProjectFigure({ figure, eager = false }: { figure: CaseFigure; eager?: boolean }) {
   const captionId = useId()
   return (
-    <figure className={`detail-figure ${figure.kind === 'image' ? `detail-figure--${figure.presentation ?? 'frame'}` : 'detail-figure--table'}`} aria-labelledby={captionId}>
+    <figure className={`detail-figure ${figure.kind === 'image' ? `detail-figure--${figure.presentation ?? 'frame'}` : 'detail-figure--table'}`} aria-label={figure.kind === 'table' ? figure.title : undefined} aria-labelledby={figure.kind === 'image' ? captionId : undefined}>
       {figure.kind === 'image' ? (
         <a className="detail-figure-image" href={contentHref(figure.image)} target="_blank" rel="noreferrer" aria-label={`${figure.title} 이미지 확대 (새 탭)`}>
           <img src={contentHref(figure.image)} alt={figure.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
@@ -26,7 +26,10 @@ export default function ProjectFigure({ figure, eager = false }: { figure: CaseF
         </>
       )}
       <figcaption id={captionId}>
-        <div>{figure.kind === 'image' && <strong>{figure.title}</strong>}<p>{projectText(figure.caption)}</p></div>
+        <div>
+          {figure.kind === 'image' && <strong>{figure.title}</strong>}
+          {figure.caption && <p>{projectText(figure.caption)}</p>}
+        </div>
         <a href={contentHref(figure.source.url)} target="_blank" rel="noreferrer">{figure.source.title} <span aria-hidden="true">↗</span></a>
       </figcaption>
     </figure>

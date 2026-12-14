@@ -16,7 +16,7 @@ export const architectures: Record<string, ProjectArchitecture> = {
   "legislation-summary": {
     "title": "공문과 의안원문을 한 행으로 연결하는 과정",
     "description": "기한과 부처는 공문에서, 개정 이유는 의안원문에서 읽습니다. 두 결과를 법령안 단위로 묶은 뒤 직제상 업무를 확인해 검토 부서를 추천합니다.",
-    "basis": "행정혁신 중간보고 13쪽 · 요약 도우미 v3",
+    "basis": "문서 분석 · 직제 기반 부서 추천",
     "note": "소관 업무가 없다고 판단한 경우와 직제 참조 자체를 해석하지 못한 경우를 구분합니다. 후자는 오류 사유를 남겨 담당자가 확인합니다.",
     "alt": "ZIP 판독 여부에 따라 본문 추출과 확인사항 기록으로 나뉩니다. 공문 필드·LLM 요약·공식 부처 정보를 결합하고 직제 근거를 확인해 엑셀을 만듭니다.",
     "width": 1080,
@@ -49,7 +49,7 @@ export const architectures: Record<string, ProjectArchitecture> = {
   "regulatory-review": {
     "title": "조문 쌍에서 최종 판정과 수정 이력까지",
     "description": "조문 자체의 규제 확률은 BERT가 계산합니다. 이번 개정이 어떤 의무를 바꾸는지는 LLM이 전후 원문과 판단기준을 대조해 판단합니다. 두 결과가 어긋나는 지점에서 담당자가 개입합니다.",
-    "basis": "카카오뱅크 포트폴리오 10–11쪽 · 중간보고 27쪽",
+    "basis": "BERT · LLM · 담당자 검토",
     "note": "단독 조문의 기본 분류 경계는 5% 미만과 70% 이상입니다. 개정안 심사에서는 변경 방향을 별도로 검토합니다. 저장된 수정 사유는 다음 심사의 참고 자료이며, RLHF는 후속 계획입니다.",
     "alt": "신구조문 정렬 후 동일 문구는 검토를 생략합니다. 변경 조문에는 BERT와 기준서 기반 LLM을 적용하고 장문·분류 서버 중단 시 원문 심사로 우회합니다. 담당자가 확정한 판정과 수정 사유는 다음 심사에 사용됩니다.",
     "width": 1080,
@@ -60,7 +60,7 @@ export const architectures: Record<string, ProjectArchitecture> = {
         "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/patches/two_agent_workflow.py"
       },
       {
-        "title": "포트폴리오 원본 도식 · 10쪽",
+        "title": "규제심사 시스템 구성도",
         "url": "assets/mois/regulatory-architecture-reference.png"
       }
     ],
@@ -98,7 +98,7 @@ export const architectures: Record<string, ProjectArchitecture> = {
   "local-law-lookup": {
     "title": "불완전한 인용에서 현행 본문을 확정하는 과정",
     "description": "법령명의 표기 차이, 공식 원문의 소재, 인용의 모호성은 서로 다른 문제입니다. 표기 교정과 공식 원문 조회를 먼저 수행하고, 후보가 여럿일 때에만 본문을 비교합니다.",
-    "basis": "행정혁신 중간보고 47쪽 · LAWGO 조회 정책",
+    "basis": "법령 인용 정규화 · 현행 조문 검증",
     "note": "LLM 비교에는 실제 후보 본문이 필요합니다. 후보가 없거나 이름·관할을 확인하지 못하면 해당 조항에 미조회 사유를 남기고 같은 행의 나머지 결과는 보존합니다.",
     "alt": "정규식과 BGE로 인용을 점검하고 필요한 표기만 교정합니다. 국가법령정보센터와 ELIS에서 현행 원문을 찾은 뒤 모호한 항·가지조문은 후보 본문 비교를 거쳐 반영하거나 검토로 보냅니다.",
     "width": 1080,
