@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { educationRecords, awardRecords } from '../data/aboutRecords'
 
 export default function AboutPage() {
@@ -18,7 +19,7 @@ export default function AboutPage() {
           <p className="eyebrow">ABOUT ME</p>
           <div className="about-status">
             <div><small>EDUCATION · 2026.08</small><b>인하대학교 인공지능공학과</b><span>졸업</span></div>
-            <div><small>CURRENT · 2026.09.01 —</small><b>행정안전부 인턴</b><span>RAG · MCP 구축</span></div>
+            <div><small>CURRENT · 2026.09.01 —</small><b><Link to="/projects">행정안전부 인턴 프로젝트 ↗</Link></b><span>RAG · MCP 구축</span></div>
           </div>
 
           <div className="about-record-columns about-profile-records">

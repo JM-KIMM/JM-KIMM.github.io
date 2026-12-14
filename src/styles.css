@@ -1366,3 +1366,11 @@ body { letter-spacing: -.012em; }
   .activity-purpose,
   .activity-bridge > div { grid-template-columns: 1fr; gap: 7px; }
 }
+
+.intern-list { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); margin-bottom: 3rem; }
+.intern-list a, .intern-detail section { border-top: 1px solid var(--line); padding: 1.25rem 0; }
+.intern-list a:hover h3, .intern-list a:focus-visible h3 { text-decoration: underline; }
+.intern-list h3 { margin: 0; }
+.intern-detail .page-title h1 { font-size: clamp(2.3rem, 5vw, 4.5rem); }
+.intern-detail section { max-width: 46rem; }
+.intern-list p, .intern-detail section p { color: var(--muted); line-height: 1.8; word-break: keep-all; }

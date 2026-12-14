@@ -158,7 +158,16 @@ try {
   assert.equal(declarations(postcss.parse(detailCss), '.detail-decision-body')['max-width'], '960px')
   assert.equal(declarations(postcss.parse(css), '.dated-record-list time')['white-space'], 'normal')
 
-  const aboutHtml = renderToStaticMarkup(React.createElement(AboutPage))
+  const { internProjects } = await vite.ssrLoadModule('/src/data/internProjects.ts')
+  const { default: InternProjectPage } = await vite.ssrLoadModule('/src/pages/InternProjectPage.tsx')
+  for (const project of internProjects) {
+    const html = renderToStaticMarkup(React.createElement(MemoryRouter, { initialEntries: [`/projects/mois/${project.slug}`] },
+      React.createElement(Routes, null, React.createElement(Route, { path: '/projects/mois/:slug', element: React.createElement(InternProjectPage) }))))
+    assert(html.includes(project.title))
+    assert(html.includes(project.example))
+  }
+
+  const aboutHtml = renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(AboutPage)))
   const activitiesHtml = renderToStaticMarkup(React.createElement(ActivitiesPage))
   for (const html of [aboutHtml, activitiesHtml]) {
     assert(html.includes('2024년 1학기'))
