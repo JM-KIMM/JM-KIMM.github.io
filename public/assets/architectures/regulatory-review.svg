@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-label="규제심사 AI 도우미 처리 흐름" font-family="system-ui, sans-serif" fill="#182b3e">
+<defs><marker id="arrow-regulatory-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#52697b"/></marker></defs>
+<g stroke="#52697b" stroke-width="3" marker-end="url(#arrow-regulatory-review)"><path d="M304 78h29"/><path d="M480 126v76"/><path d="M336 253h-29"/></g>
+<g class="node" id="flowchart-stage0-0" transform="translate(16 30)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">신구조문 비교</text><text x="144" y="69" text-anchor="middle" font-size="15">HWPX · XLSX 또는 직접 입력</text></g>
+<g class="node" id="flowchart-stage1-1" transform="translate(336 30)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">분류 확률 산출</text><text x="144" y="69" text-anchor="middle" font-size="15">현행 규제조문 학습 모델</text></g>
+<g class="node" id="flowchart-stage2-2" transform="translate(336 205)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">변경 방향과 근거 대조</text><text x="144" y="69" text-anchor="middle" font-size="15">행정규제 판단기준 · LLM</text></g>
+<g class="node" id="flowchart-stage3-3" transform="translate(16 205)"><rect width="288" height="96" rx="14" fill="#d8f3e5" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">심사 의견 및 보류 사유</text><text x="144" y="69" text-anchor="middle" font-size="15">담당자가 원문과 대조해 확정</text></g>
+</svg>

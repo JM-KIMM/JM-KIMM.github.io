@@ -13,6 +13,87 @@ export type ProjectArchitecture = {
 }
 
 export const architectures: Record<string, ProjectArchitecture> = {
+  "legislation-summary": {
+    "title": "담당자 검토용 엑셀 생성 과정",
+    "description": "공문에 적힌 제출기한과 의안원문의 개정 이유를 연결해, 의견조회 여러 건을 한 장의 검토표로 모았습니다.",
+    "basis": "중간보고 · 공개 구현 기준",
+    "note": "인용 대상이 없거나 순환하면 오류 이유를 표시해 담당자가 확인하도록 합니다.",
+    "alt": "자료 묶음 읽기 → 항목별 추출·요약 → 담당 부서 추천 → 담당자 검토용 엑셀",
+    "width": 640,
+    "height": 330,
+    "sources": [
+      {
+        "title": "처리 흐름 코드",
+        "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/law-summary/lawtool.py"
+      }
+    ],
+    "focus": [
+      {
+        "node": "stage1",
+        "decision": 0,
+        "label": "항목별 추출·요약"
+      },
+      {
+        "node": "stage2",
+        "decision": 1,
+        "label": "담당 부서 추천"
+      }
+    ]
+  },
+  "regulatory-review": {
+    "title": "심사 의견 및 보류 사유 생성 과정",
+    "description": "조문에서 바뀐 부분을 찾아 분류모델과 LLM의 판단을 결합하고, 담당자가 확인할 근거와 보류 사유를 제시했습니다.",
+    "basis": "중간보고 · 공개 구현 기준",
+    "note": "검토자는 조문별 확률과 근거 항목·인용 문장을 확인하고 보류 건을 다시 판단할 수 있습니다.",
+    "alt": "신구조문 비교 → 분류 확률 산출 → 변경 방향과 근거 대조 → 심사 의견 및 보류 사유",
+    "width": 640,
+    "height": 330,
+    "sources": [
+      {
+        "title": "처리 흐름 코드",
+        "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/patches/two_agent_workflow.py"
+      }
+    ],
+    "focus": [
+      {
+        "node": "stage0",
+        "decision": 0,
+        "label": "신구조문 비교"
+      },
+      {
+        "node": "stage2",
+        "decision": 1,
+        "label": "변경 방향과 근거 대조"
+      }
+    ]
+  },
+  "local-law-lookup": {
+    "title": "본문과 검토 사유를 담은 엑셀 생성 과정",
+    "description": "지자체 규제 목록의 불완전한 인용을 해석해 현행 조문을 채우고, 원문을 특정하기 어려운 행에는 사유를 남겼습니다.",
+    "basis": "중간보고 · 공개 구현 기준",
+    "note": "한 행에 여러 인용이 있어도 확인된 본문은 유지하고, 나머지에는 미조회 이유를 표시합니다.",
+    "alt": "인용 구조 해석 → 현행 조문 조회 → 후보 본문 검증 → 본문과 검토 사유를 담은 엑셀",
+    "width": 640,
+    "height": 330,
+    "sources": [
+      {
+        "title": "처리 흐름 코드",
+        "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawgo/pipeline_core.py"
+      }
+    ],
+    "focus": [
+      {
+        "node": "stage0",
+        "decision": 0,
+        "label": "인용 구조 해석"
+      },
+      {
+        "node": "stage1",
+        "decision": 1,
+        "label": "현행 조문 조회"
+      }
+    ]
+  },
   "financial-rag": {
     "title": "문서 구축과 질문 응답을 분리한 RAG",
     "description": "문서를 미리 인덱싱하고, 질문이 들어오면 후보 검색과 정밀 재정렬을 거쳐 답변에 넣을 근거를 고릅니다.",

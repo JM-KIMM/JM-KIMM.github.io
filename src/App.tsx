@@ -2,7 +2,6 @@ import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
 import ProjectsPage from './pages/ProjectsPage'
-import InternProjectPage from './pages/InternProjectPage'
 import ProjectPage from './pages/ProjectPage'
 import ArchitecturePage from './pages/ArchitecturePage'
 import AboutPage from './pages/AboutPage'
@@ -18,7 +17,7 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/activities" element={<ActivitiesPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/projects/mois/:slug" element={<InternProjectPage />} />
+        <Route path="/projects/mois/:slug" element={<ProjectPage />} />
         <Route path="/projects/:slug" element={<ProjectPage />} />
         <Route path="/projects/:slug/architecture" element={<ArchitecturePage />} />
         <Route path="/contact" element={<ContactPage />} />

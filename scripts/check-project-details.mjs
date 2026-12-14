@@ -20,7 +20,7 @@ try {
   const { newestFirst } = await vite.ssrLoadModule('/src/data/chronology.ts')
   const { default: AboutPage } = await vite.ssrLoadModule('/src/pages/AboutPage.tsx')
   const { default: ActivitiesPage } = await vite.ssrLoadModule('/src/pages/ActivitiesPage.tsx')
-  assert.equal(projects.length, 7)
+  assert.equal(projects.length, 10)
   assert.deepEqual(Object.keys(caseStudies).sort(), projects.map(p => p.slug).sort())
   assert.deepEqual(Object.keys(architectures).sort(), projects.map(p => p.slug).sort())
   assert.deepEqual(projects.map(p => p.sortKey), projects.map(p => p.sortKey).sort().reverse())
@@ -157,15 +157,6 @@ try {
   assert.equal(declarations(postcss.parse(css), ':root')['--max'], '1280px')
   assert.equal(declarations(postcss.parse(detailCss), '.detail-decision-body')['max-width'], '960px')
   assert.equal(declarations(postcss.parse(css), '.dated-record-list time')['white-space'], 'normal')
-
-  const { internProjects } = await vite.ssrLoadModule('/src/data/internProjects.ts')
-  const { default: InternProjectPage } = await vite.ssrLoadModule('/src/pages/InternProjectPage.tsx')
-  for (const project of internProjects) {
-    const html = renderToStaticMarkup(React.createElement(MemoryRouter, { initialEntries: [`/projects/mois/${project.slug}`] },
-      React.createElement(Routes, null, React.createElement(Route, { path: '/projects/mois/:slug', element: React.createElement(InternProjectPage) }))))
-    assert(html.includes(project.title))
-    assert(html.includes(project.example))
-  }
 
   const aboutHtml = renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(AboutPage)))
   const activitiesHtml = renderToStaticMarkup(React.createElement(ActivitiesPage))
