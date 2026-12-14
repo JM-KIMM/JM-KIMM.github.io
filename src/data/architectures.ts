@@ -14,13 +14,13 @@ export type ProjectArchitecture = {
 
 export const architectures: Record<string, ProjectArchitecture> = {
   "legislation-summary": {
-    "title": "담당자 검토용 엑셀 생성 과정",
-    "description": "공문에 적힌 제출기한과 의안원문의 개정 이유를 연결해, 의견조회 여러 건을 한 장의 검토표로 모았습니다.",
-    "basis": "중간보고 · 공개 구현 기준",
-    "note": "인용 대상이 없거나 순환하면 오류 이유를 표시해 담당자가 확인하도록 합니다.",
-    "alt": "자료 묶음 읽기 → 항목별 추출·요약 → 담당 부서 추천 → 담당자 검토용 엑셀",
-    "width": 820,
-    "height": 402,
+    "title": "공문과 의안원문을 한 행으로 연결하는 과정",
+    "description": "기한과 부처는 공문에서, 개정 이유는 의안원문에서 읽습니다. 두 결과를 법령안 단위로 묶은 뒤 직제상 업무를 확인해 검토 부서를 추천합니다.",
+    "basis": "행정혁신 중간보고 13쪽 · 요약 도우미 v3",
+    "note": "소관 업무가 없다고 판단한 경우와 직제 참조 자체를 해석하지 못한 경우를 구분합니다. 후자는 오류 사유를 남겨 담당자가 확인합니다.",
+    "alt": "ZIP 판독 여부에 따라 본문 추출과 확인사항 기록으로 나뉩니다. 공문 필드·LLM 요약·공식 부처 정보를 결합하고 직제 근거를 확인해 엑셀을 만듭니다.",
+    "width": 1080,
+    "height": 736,
     "sources": [
       {
         "title": "처리 흐름 코드",
@@ -28,6 +28,12 @@ export const architectures: Record<string, ProjectArchitecture> = {
       }
     ],
     "focus": [
+      {
+        "node": "stage0",
+        "decision": 0,
+        "label": "문서 판독",
+        "reason": "본문을 읽지 못한 파일은 확인사항에 남깁니다. 한 파일의 판독 실패가 같은 묶음에서 읽을 수 있는 문서의 검토를 막지 않도록 합니다."
+      },
       {
         "node": "stage1",
         "decision": 0,
@@ -41,17 +47,21 @@ export const architectures: Record<string, ProjectArchitecture> = {
     ]
   },
   "regulatory-review": {
-    "title": "심사 의견 및 보류 사유 생성 과정",
-    "description": "조문에서 바뀐 부분을 찾아 분류모델과 LLM의 판단을 결합하고, 담당자가 확인할 근거와 보류 사유를 제시했습니다.",
-    "basis": "중간보고 · 공개 구현 기준",
-    "note": "검토자는 조문별 확률과 근거 항목·인용 문장을 확인하고 보류 건을 다시 판단할 수 있습니다.",
-    "alt": "신구조문 비교 → 분류 확률 산출 → 변경 방향과 근거 대조 → 심사 의견 및 보류 사유",
-    "width": 820,
-    "height": 402,
+    "title": "조문 쌍에서 최종 판정과 수정 이력까지",
+    "description": "조문 자체의 규제 확률은 BERT가 계산합니다. 이번 개정이 어떤 의무를 바꾸는지는 LLM이 전후 원문과 판단기준을 대조해 판단합니다. 두 결과가 어긋나는 지점에서 담당자가 개입합니다.",
+    "basis": "카카오뱅크 포트폴리오 10–11쪽 · 중간보고 27쪽",
+    "note": "단독 조문의 기본 분류 경계는 5% 미만과 70% 이상입니다. 개정안 심사에서는 변경 방향을 별도로 검토합니다. 저장된 수정 사유는 다음 심사의 참고 자료이며, RLHF는 후속 계획입니다.",
+    "alt": "신구조문 정렬 후 동일 문구는 검토를 생략합니다. 변경 조문에는 BERT와 기준서 기반 LLM을 적용하고 장문·분류 서버 중단 시 원문 심사로 우회합니다. 담당자가 확정한 판정과 수정 사유는 다음 심사에 사용됩니다.",
+    "width": 1080,
+    "height": 736,
     "sources": [
       {
         "title": "처리 흐름 코드",
         "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/patches/two_agent_workflow.py"
+      },
+      {
+        "title": "포트폴리오 원본 도식 · 10쪽",
+        "url": "assets/mois/regulatory-architecture-reference.png"
       }
     ],
     "focus": [
@@ -61,20 +71,38 @@ export const architectures: Record<string, ProjectArchitecture> = {
         "label": "신구조문 비교"
       },
       {
+        "node": "bert",
+        "decision": 1,
+        "label": "BERT 분류 경계",
+        "reason": "단독 조문 기준으로 5% 미만은 미해당, 70% 이상은 해당으로 분류합니다. 5~20%에서는 LLM도 미해당으로 본 경우에만 미해당 의견을 내고, 20~70%에서는 검토를 요청합니다."
+      },
+      {
         "node": "stage2",
         "decision": 1,
         "label": "변경 방향과 근거 대조"
+      },
+      {
+        "node": "fallback",
+        "decision": 1,
+        "label": "분류 예외",
+        "reason": "장문 입력이나 분류 서버 중단으로 규제 확률을 쓰기 어려우면 원문 전체를 심사 기준서와 대조합니다."
+      },
+      {
+        "node": "history",
+        "decision": 1,
+        "label": "담당자 피드백",
+        "reason": "최종 판정과 수정 사유를 함께 남겨 유사 조문을 검토할 때 이전 담당자의 판단 맥락을 확인합니다."
       }
     ]
   },
   "local-law-lookup": {
-    "title": "본문과 검토 사유를 담은 엑셀 생성 과정",
-    "description": "지자체 규제 목록의 불완전한 인용을 해석해 현행 조문을 채우고, 원문을 특정하기 어려운 행에는 사유를 남겼습니다.",
-    "basis": "중간보고 · 공개 구현 기준",
-    "note": "한 행에 여러 인용이 있어도 확인된 본문은 유지하고, 나머지에는 미조회 이유를 표시합니다.",
-    "alt": "인용 구조 해석 → 현행 조문 조회 → 후보 본문 검증 → 본문과 검토 사유를 담은 엑셀",
-    "width": 820,
-    "height": 402,
+    "title": "불완전한 인용에서 현행 본문을 확정하는 과정",
+    "description": "법령명의 표기 차이, 공식 원문의 소재, 인용의 모호성은 서로 다른 문제입니다. 표기 교정과 공식 원문 조회를 먼저 수행하고, 후보가 여럿일 때에만 본문을 비교합니다.",
+    "basis": "행정혁신 중간보고 47쪽 · LAWGO 조회 정책",
+    "note": "LLM 비교에는 실제 후보 본문이 필요합니다. 후보가 없거나 이름·관할을 확인하지 못하면 해당 조항에 미조회 사유를 남기고 같은 행의 나머지 결과는 보존합니다.",
+    "alt": "정규식과 BGE로 인용을 점검하고 필요한 표기만 교정합니다. 국가법령정보센터와 ELIS에서 현행 원문을 찾은 뒤 모호한 항·가지조문은 후보 본문 비교를 거쳐 반영하거나 검토로 보냅니다.",
+    "width": 1080,
+    "height": 736,
     "sources": [
       {
         "title": "처리 흐름 코드",
@@ -91,6 +119,18 @@ export const architectures: Record<string, ProjectArchitecture> = {
         "node": "stage1",
         "decision": 1,
         "label": "현행 조문 조회"
+      },
+      {
+        "node": "elis",
+        "decision": 1,
+        "label": "자치법규 보완 조회",
+        "reason": "국가법령정보센터에서 자치법규를 특정하지 못하면 ELIS의 공식 목록에서 지역·이름·종류를 확인합니다."
+      },
+      {
+        "node": "cmp",
+        "decision": 0,
+        "label": "항·가지조문 비교",
+        "reason": "제34조 5처럼 모호한 인용은 제34조 제5항과 제34조의5의 본문을 확보해 비교합니다. 명시적으로 적힌 제5항은 그대로 조회합니다."
       }
     ]
   },

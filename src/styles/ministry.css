@@ -25,6 +25,6 @@
   .mois-hero, .mois-cases { grid-template-columns: 1fr; }
   .mois-hero { padding-block: 28px 34px; }
   .mois-question { min-height: 0; }
-  .architecture-scroll:has([id^="flowchart-stage0-"]) .architecture-canvas { min-width: 670px; }
+  .architecture-scroll:has([id^="flowchart-stage0-"]) .architecture-canvas { min-width: 920px; }
   .architecture-scroll:has([id^="flowchart-stage0-"]) { overflow-x: auto; }
 }
