@@ -5,7 +5,7 @@ import ProjectFigure, { contentHref } from '../components/ProjectFigure'
 import ProjectArchitecture from '../components/ProjectArchitecture'
 import { architectures } from '../data/architectures'
 import { caseStudies, type CaseSource } from '../data/caseStudies'
-import { projects, type Project } from '../data/projects'
+import { projects, ministryCases, portfolioProjects, type Project } from '../data/projects'
 
 function SectionHeading({ number, title }: { number: string; title: string }) {
   return <header className="detail-section-heading"><span>{number}</span><h2>{title}</h2></header>
@@ -25,6 +25,8 @@ function Demo({ project, followUp }: { project: Project; followUp?: { title: str
 }
 
 function ProjectDetail({ project, index }: { project: Project; index: number }) {
+  const taskIndex = ministryCases.findIndex(task => task.slug === project.slug)
+  const isMinistry = taskIndex >= 0
   const study = caseStudies[project.slug]
   const [activeSection, setActiveSection] = useState('overview')
   const overview = study.figures.find(figure => figure.id === study.overviewFigure)
@@ -50,7 +52,7 @@ function ProjectDetail({ project, index }: { project: Project; index: number }) 
 
   return <article className="case-detail page-pad" data-project={project.slug}>
     <header className="detail-hero">
-      <div className="detail-topline"><Link to="/projects">← 프로젝트 목록</Link><span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span></div>
+      <div className="detail-topline"><Link to={isMinistry ? '/projects/mois' : '/projects'}>← {isMinistry ? '행정안전부 인턴 과제' : '프로젝트 목록'}</Link><span>{isMinistry ? `과제 ${taskIndex + 1} / ${ministryCases.length}` : `${String(index + 1).padStart(2, '0')} / ${String(portfolioProjects.length).padStart(2, '0')}`}</span></div>
       <div className="detail-title-wrap"><p className="detail-eyebrow">{project.type === 'Research' ? '연구' : '프로젝트'} · {project.shortTitle}</p><h1>{project.detailTitle}</h1></div>
       <p className="detail-lede">{study.lede}</p>
       <div className="detail-links" aria-label="프로젝트 관련 자료">
@@ -108,5 +110,5 @@ export default function ProjectPage() {
   const index = projects.findIndex(item => item.slug === slug)
   const project = projects[index]
   if (!project || !caseStudies[project.slug]) return <div className="page page-pad"><h1>프로젝트를 찾을 수 없습니다.</h1><Link to="/projects">프로젝트 목록으로</Link></div>
-  return <ProjectDetail key={project.slug} project={project} index={index} />
+  return <ProjectDetail key={project.slug} project={project} index={portfolioProjects.findIndex(item => item.slug === project.slug)} />
 }

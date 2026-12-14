@@ -12,7 +12,7 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 try {
   const { caseStudies } = await vite.ssrLoadModule('/src/data/caseStudies.ts')
   const { architectures } = await vite.ssrLoadModule('/src/data/architectures.ts')
-  const { projects } = await vite.ssrLoadModule('/src/data/projects.ts')
+  const { projects, portfolioProjects, ministryCases } = await vite.ssrLoadModule('/src/data/projects.ts')
   const { default: ProjectPage } = await vite.ssrLoadModule('/src/pages/ProjectPage.tsx')
   const { default: ProjectCard } = await vite.ssrLoadModule('/src/components/ProjectCard.tsx')
   const { learningActivities, competitionActivities } = await vite.ssrLoadModule('/src/data/activities.ts')
@@ -21,6 +21,16 @@ try {
   const { default: AboutPage } = await vite.ssrLoadModule('/src/pages/AboutPage.tsx')
   const { default: ActivitiesPage } = await vite.ssrLoadModule('/src/pages/ActivitiesPage.tsx')
   assert.equal(projects.length, 10)
+  assert.equal(portfolioProjects.length, 8)
+  assert.equal(portfolioProjects[0].slug, 'mois')
+  assert(ministryCases.every(task => !portfolioProjects.some(card => card.slug === task.slug)))
+  const { default: MinistryPage } = await vite.ssrLoadModule('/src/pages/MinistryPage.tsx')
+  const ministryHtml = renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(MinistryPage)))
+  for (const task of ministryCases) {
+    assert(ministryHtml.includes('/projects/mois/' + task.slug))
+    assert(ministryHtml.includes(task.output))
+    assert(existsSync('public/assets/mois/' + task.icon + '.svg'))
+  }
   assert.deepEqual(Object.keys(caseStudies).sort(), projects.map(p => p.slug).sort())
   assert.deepEqual(Object.keys(architectures).sort(), projects.map(p => p.slug).sort())
   assert.deepEqual(projects.map(p => p.sortKey), projects.map(p => p.sortKey).sort().reverse())

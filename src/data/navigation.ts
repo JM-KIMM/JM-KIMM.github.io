@@ -14,6 +14,7 @@ export const pageCategories: PageCategory[] = [
 ]
 
 export function getPageTitle(pathname: string) {
+  if (pathname === '/projects/mois') return '행정안전부 인턴 프로젝트 · 김진명'
   if (pathname.startsWith('/projects/')) return 'Project · 김진명'
   const category = pageCategories.find((item) => item.path === pathname)
   return category ? `${category.label} · 김진명` : '김진명 · AI Engineer'

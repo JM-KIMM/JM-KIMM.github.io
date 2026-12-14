@@ -9,6 +9,7 @@ export type Project = {
   shortTitle: string
   eyebrow: string
   period: string
+  cardLine?: string
   role?: string
   ownership: string
   team?: string
@@ -230,5 +231,22 @@ const projectEntries: Project[] = [
 ]
 
 export const projects = [...projectEntries].sort((a, b) => b.sortKey.localeCompare(a.sortKey))
-export const portfolioProjects = projects
+export const ministryCases = [
+  { slug: 'legislation-summary', icon: 'files', name: '법령안 의견조회 요약', question: '누가, 언제까지, 무엇을 검토해야 할까?', input: '공문과 의안원문', output: '법령안별 요약표', example: '법무부 입법예고 2건의 개정 취지를 각각 요약하고, 두 안건에 적용되는 제출기한을 연결했습니다.' },
+  { slug: 'regulatory-review', icon: 'scale', name: '규제심사 AI 도우미', question: '이번 개정이 권리나 의무를 어떻게 바꿀까?', input: '신구조문대비표', output: '판단 근거와 보류 사유', example: '구제신청 기한을 3개월에서 1개월로 줄인 가상 개정안에서 권리 행사 기간의 단축을 짚고 심사 대상 의견을 제시했습니다.' },
+  { slug: 'local-law-lookup', icon: 'book-open', name: 'LAWGO · 자치법규 조문 조회', question: '목록에 적힌 번호는 어떤 현행 조문을 가리킬까?', input: '지자체 등록규제 목록', output: '현행 본문을 채운 엑셀', example: '동두천시 조례의 ‘제25조 1’을 제25조 제1항으로 해석하고 감사 요청에 관한 본문을 기존 양식에 채웠습니다.' },
+]
+
+export const ministryCollection: Project = {
+  slug: 'mois', type: 'Project', sortKey: '2026-11-25',
+  title: '행정안전부 인턴 · AI·데이터 기반 행정혁신',
+  detailTitle: 'AI·데이터 기반 행정혁신', shortTitle: '행정안전부 · 법령 업무 자동화',
+  eyebrow: '행정안전부 데이터정보화담당관', period: '2026년 하반기',
+  ownership: '법령 문서 분석 · 규제심사 지원 · 조문 검색',
+  cardLine: '의견조회 공문, 신구조문대비표, 등록규제 목록을 담당자가 바로 검토할 수 있는 표와 근거로 정리하는 세 과제입니다.',
+  metric: '3개 과제', metricLabel: '인턴 프로젝트',
+  previewImage: 'assets/mois/cover.svg', previewAlt: '의견조회, 규제심사, 조문 조회를 나타내는 세 장의 문서',
+  previewLabel: '행정안전부 청년인턴', github: 'https://github.com/JM-KIMM/mois-legal-ai', hasImplementation: true,
+}
+export const portfolioProjects = [ministryCollection, ...projects.filter(p => !ministryCases.some(task => task.slug === p.slug))]
 export const codeProjects = portfolioProjects

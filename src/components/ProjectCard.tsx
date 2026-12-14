@@ -4,7 +4,7 @@ import type { Project } from '../data/projects'
 
 export default function ProjectCard({ project, index, compact = false, tabIndex }: { project: Project; index: number; compact?: boolean; tabIndex?: number }) {
   const previewSrc = project.previewImage ? `${import.meta.env.BASE_URL}${project.previewImage}` : undefined
-  const caseStudy = caseStudies[project.slug]
+  const cardLine = project.cardLine ?? caseStudies[project.slug]?.cardLine
 
   return (
     <Link tabIndex={tabIndex} aria-label={`${project.title} 상세 보기`} to={`/projects/${project.slug}`} data-project={project.slug} className={`project-card ${compact ? 'compact' : ''} ${project.type.toLowerCase()}`}>
@@ -24,7 +24,7 @@ export default function ProjectCard({ project, index, compact = false, tabIndex 
       <div className="project-card-body">
         <p className="eyebrow">{project.eyebrow}</p>
         <h3>{project.shortTitle}</h3>
-        {caseStudy && <p className="project-card-line">{caseStudy.cardLine}</p>}
+        {cardLine && <p className="project-card-line">{cardLine}</p>}
         <div className="project-card-info">
           <div><small>MY PART</small><b>{project.ownership}</b></div>
           <div><small>{project.rank ? 'RESULT' : project.metricLabel}</small><b>{project.rank ?? project.metric}</b></div>

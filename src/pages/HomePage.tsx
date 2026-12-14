@@ -16,7 +16,7 @@ export default function HomePage() {
           <div className="compact-hero-side">
             <div className="profile-status">
               <div><small>EDUCATION</small><b>인하대학교 인공지능공학과</b></div>
-              <div><small>CURRENT · 2026.09.01 —</small><b><Link to="/projects">행정안전부 인턴 프로젝트 ↗</Link></b><span>RAG · MCP</span></div>
+              <div><small>CURRENT · 2026.09.01 —</small><b><Link to="/projects/mois">행정안전부 인턴 프로젝트 ↗</Link></b><span>RAG · MCP</span></div>
             </div>
           </div>
         </div>

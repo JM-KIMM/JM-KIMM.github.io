@@ -19,8 +19,8 @@ export const architectures: Record<string, ProjectArchitecture> = {
     "basis": "중간보고 · 공개 구현 기준",
     "note": "인용 대상이 없거나 순환하면 오류 이유를 표시해 담당자가 확인하도록 합니다.",
     "alt": "자료 묶음 읽기 → 항목별 추출·요약 → 담당 부서 추천 → 담당자 검토용 엑셀",
-    "width": 640,
-    "height": 330,
+    "width": 820,
+    "height": 402,
     "sources": [
       {
         "title": "처리 흐름 코드",
@@ -46,8 +46,8 @@ export const architectures: Record<string, ProjectArchitecture> = {
     "basis": "중간보고 · 공개 구현 기준",
     "note": "검토자는 조문별 확률과 근거 항목·인용 문장을 확인하고 보류 건을 다시 판단할 수 있습니다.",
     "alt": "신구조문 비교 → 분류 확률 산출 → 변경 방향과 근거 대조 → 심사 의견 및 보류 사유",
-    "width": 640,
-    "height": 330,
+    "width": 820,
+    "height": 402,
     "sources": [
       {
         "title": "처리 흐름 코드",
@@ -73,8 +73,8 @@ export const architectures: Record<string, ProjectArchitecture> = {
     "basis": "중간보고 · 공개 구현 기준",
     "note": "한 행에 여러 인용이 있어도 확인된 본문은 유지하고, 나머지에는 미조회 이유를 표시합니다.",
     "alt": "인용 구조 해석 → 현행 조문 조회 → 후보 본문 검증 → 본문과 검토 사유를 담은 엑셀",
-    "width": 640,
-    "height": 330,
+    "width": 820,
+    "height": 402,
     "sources": [
       {
         "title": "처리 흐름 코드",

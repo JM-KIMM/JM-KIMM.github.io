@@ -1,8 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-label="LAWGO · 자치법규 규제조문 일괄 조회 처리 흐름" font-family="system-ui, sans-serif" fill="#182b3e">
-<defs><marker id="arrow-local-law-lookup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#52697b"/></marker></defs>
-<g stroke="#52697b" stroke-width="3" marker-end="url(#arrow-local-law-lookup)"><path d="M304 78h29"/><path d="M480 126v76"/><path d="M336 253h-29"/></g>
-<g class="node" id="flowchart-stage0-0" transform="translate(16 30)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">인용 구조 해석</text><text x="144" y="69" text-anchor="middle" font-size="15">지자체 · 법령명 · 조항 번호</text></g>
-<g class="node" id="flowchart-stage1-1" transform="translate(336 30)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">현행 조문 조회</text><text x="144" y="69" text-anchor="middle" font-size="15">국가법령정보센터 · ELIS</text></g>
-<g class="node" id="flowchart-stage2-2" transform="translate(336 205)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">후보 본문 검증</text><text x="144" y="69" text-anchor="middle" font-size="15">규제명 · 행 문맥과 대조</text></g>
-<g class="node" id="flowchart-stage3-3" transform="translate(16 205)"><rect width="288" height="96" rx="14" fill="#d8f3e5" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">본문과 검토 사유를 담은 엑셀</text><text x="144" y="69" text-anchor="middle" font-size="15">담당자가 원문과 대조해 확정</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 402" font-family="Pretendard,system-ui,Malgun Gothic,sans-serif" role="img" aria-label="불완전한 인용에서 현행 본문까지"><title>불완전한 인용에서 현행 본문까지</title><metadata>Icons: Lucide, revision bc3f4017. ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</metadata>
+<rect x="0" y="0" width="820" height="402" rx="15" fill="#f6f8f4" stroke="none"/><text x="28" y="46" font-size="25" font-weight="750" fill="#183c36">불완전한 인용에서 현행 본문까지</text><text x="28" y="77" font-size="15" font-weight="500" fill="#485f58">법령 이름과 관할을 확인한 뒤 조·항·호 단위로 원문을 검증합니다.</text><defs><marker id="local-law-lookup-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#557969"/></marker></defs><path d="M244 162H299" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#local-law-lookup-tip)"/><path d="M518 162H573" fill="none" stroke="#557969" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#local-law-lookup-tip)"/><path d="M684 217V251" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#local-law-lookup-tip)"/><path d="M576 309H521" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#local-law-lookup-tip)"/><path d="M302 309H247" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#local-law-lookup-tip)"/><path d="M410 217V237H550V286H573" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#local-law-lookup-tip)"/><g class="node" id="flowchart-stage0-0"><rect x="28" y="107" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(43 119) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 8h8" />
+  <path d="M7 12h10" />
+  <path d="M7 16h6" />
+</g><text x="43" y="170" font-size="20" font-weight="720" fill="#183c36">인용 구조 해석</text><text x="43" y="195" font-size="13" font-weight="500" fill="#485f58">등록규제 목록의 명칭·조항</text></g><g class="node" id="flowchart-stage1-1"><rect x="302" y="107" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(317 119) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</g><text x="317" y="170" font-size="20" font-weight="720" fill="#183c36">현행 조문 조회</text><text x="317" y="195" font-size="13" font-weight="500" fill="#485f58">국가법령정보센터 조회</text></g><g class="node" id="flowchart-fallback-2"><rect x="576" y="107" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(591 119) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</g><text x="591" y="170" font-size="20" font-weight="720" fill="#183c36">자치법규 보완 조회</text><text x="591" y="195" font-size="13" font-weight="500" fill="#485f58">미확정 시 ELIS 지역·명칭 대조</text></g><g class="node" id="flowchart-compare-3"><rect x="576" y="254" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(591 266) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</g><text x="591" y="317" font-size="20" font-weight="720" fill="#183c36">후보 본문 비교</text><text x="591" y="342" font-size="13" font-weight="500" fill="#485f58">항·가지조문과 행 문맥 검토</text></g><g class="node" id="flowchart-out-4"><rect x="302" y="254" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(317 266) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <line x1="3" x2="21" y1="9" y2="9" />
+  <line x1="3" x2="21" y1="15" y2="15" />
+  <line x1="9" x2="9" y1="9" y2="21" />
+  <line x1="15" x2="15" y1="9" y2="21" />
+</g><text x="317" y="317" font-size="20" font-weight="720" fill="#183c36">원본 양식에 반영</text><text x="317" y="342" font-size="13" font-weight="500" fill="#485f58">확정한 본문과 미조회 사유</text></g><g class="node" id="flowchart-review-5"><rect x="28" y="254" width="216" height="110" rx="10" fill="#286451" stroke="#a0b8aa"/><g transform="translate(43 266) scale(0.9583333333333334)" stroke="#d7f3d8" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" />
+</g><text x="43" y="317" font-size="20" font-weight="720" fill="#ffffff">담당자 검토</text><text x="43" y="342" font-size="13" font-weight="500" fill="#ecf9ed">불확실한 인용을 별도 표시</text></g>
 </svg>

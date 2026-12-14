@@ -1,8 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-label="규제심사 AI 도우미 처리 흐름" font-family="system-ui, sans-serif" fill="#182b3e">
-<defs><marker id="arrow-regulatory-review" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#52697b"/></marker></defs>
-<g stroke="#52697b" stroke-width="3" marker-end="url(#arrow-regulatory-review)"><path d="M304 78h29"/><path d="M480 126v76"/><path d="M336 253h-29"/></g>
-<g class="node" id="flowchart-stage0-0" transform="translate(16 30)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">신구조문 비교</text><text x="144" y="69" text-anchor="middle" font-size="15">HWPX · XLSX 또는 직접 입력</text></g>
-<g class="node" id="flowchart-stage1-1" transform="translate(336 30)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">분류 확률 산출</text><text x="144" y="69" text-anchor="middle" font-size="15">현행 규제조문 학습 모델</text></g>
-<g class="node" id="flowchart-stage2-2" transform="translate(336 205)"><rect width="288" height="96" rx="14" fill="#f1f5fa" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">변경 방향과 근거 대조</text><text x="144" y="69" text-anchor="middle" font-size="15">행정규제 판단기준 · LLM</text></g>
-<g class="node" id="flowchart-stage3-3" transform="translate(16 205)"><rect width="288" height="96" rx="14" fill="#d8f3e5" stroke="#62798c"/><text x="144" y="42" text-anchor="middle" font-size="20" font-weight="700">심사 의견 및 보류 사유</text><text x="144" y="69" text-anchor="middle" font-size="15">담당자가 원문과 대조해 확정</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 402" font-family="Pretendard,system-ui,Malgun Gothic,sans-serif" role="img" aria-label="변경 조문에서 심사 의견까지"><title>변경 조문에서 심사 의견까지</title><metadata>Icons: Lucide, revision bc3f4017. ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</metadata>
+<rect x="0" y="0" width="820" height="402" rx="15" fill="#f6f8f4" stroke="none"/><text x="28" y="46" font-size="25" font-weight="750" fill="#183c36">변경 조문에서 심사 의견까지</text><text x="28" y="77" font-size="15" font-weight="500" fill="#485f58">두 판단을 결합하고, 근거가 엇갈리는 조문은 담당자에게 보냅니다.</text><defs><marker id="regulatory-review-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#557969"/></marker></defs><path d="M244 235H269V159H299" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#regulatory-review-tip)"/><path d="M269 235V310H299" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#regulatory-review-tip)"/><path d="M518 159H573" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#regulatory-review-tip)"/><path d="M518 310H542V180H573" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#regulatory-review-tip)"/><path d="M684 214V252" fill="none" stroke="#557969" stroke-width="2" marker-end="url(#regulatory-review-tip)"/><g class="node" id="flowchart-stage0-0"><rect x="28" y="180" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(43 192) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <circle cx="5" cy="6" r="3" />
+  <path d="M12 6h5a2 2 0 0 1 2 2v7" />
+  <path d="m15 9-3-3 3-3" />
+  <circle cx="19" cy="18" r="3" />
+  <path d="M12 18H7a2 2 0 0 1-2-2V9" />
+  <path d="m9 15 3 3-3 3" />
+</g><text x="43" y="243" font-size="20" font-weight="720" fill="#183c36">신구조문 비교</text><text x="43" y="268" font-size="13" font-weight="500" fill="#485f58">같은 문구는 검토 생략</text></g><g class="node" id="flowchart-classifier-1"><rect x="302" y="104" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(317 116) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" />
+</g><text x="317" y="167" font-size="20" font-weight="720" fill="#183c36">규제 확률 계산</text><text x="317" y="192" font-size="13" font-weight="500" fill="#485f58">학습된 조문 분류모델</text></g><g class="node" id="flowchart-stage2-2"><rect x="302" y="255" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(317 267) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M12 3v18" />
+  <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
+  <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
+  <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
+  <path d="M7 21h10" />
+</g><text x="317" y="318" font-size="20" font-weight="720" fill="#183c36">변경 방향 판단</text><text x="317" y="343" font-size="13" font-weight="500" fill="#485f58">LLM · 행정규제 판단기준</text></g><g class="node" id="flowchart-combine-3"><rect x="576" y="104" width="216" height="110" rx="10" fill="#fff" stroke="#a0b8aa"/><g transform="translate(591 116) scale(0.9583333333333334)" stroke="#286451" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" />
+</g><text x="591" y="167" font-size="20" font-weight="720" fill="#183c36">판단 결합</text><text x="591" y="192" font-size="13" font-weight="500" fill="#485f58">규제 확률과 근거 항목 대조</text></g><g class="node" id="flowchart-out-4"><rect x="576" y="255" width="216" height="110" rx="10" fill="#286451" stroke="#a0b8aa"/><g transform="translate(591 267) scale(0.9583333333333334)" stroke="#d7f3d8" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" />
+</g><text x="591" y="318" font-size="20" font-weight="720" fill="#ffffff">검토 의견</text><text x="591" y="343" font-size="13" font-weight="500" fill="#ecf9ed">대상 · 비대상 · 판단 보류</text></g>
 </svg>

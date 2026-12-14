@@ -1,0 +1,30 @@
+.mois-page { padding-block: 42px 90px; }
+.mois-back, .mois-source { display: inline-flex; font-size: .9rem; font-weight: 650; }
+.mois-hero { display: grid; grid-template-columns: 1fr 1.03fr; align-items: center; gap: clamp(24px, 5vw, 80px); padding: 48px 0 60px; border-bottom: 1px solid var(--line); }
+.mois-hero h1 { font-size: clamp(2.7rem, 5.5vw, 5.3rem); line-height: 1.07; letter-spacing: -.065em; margin: 18px 0 22px; }
+.mois-hero p:not(.eyebrow), .mois-example { color: var(--muted); line-height: 1.85; word-break: keep-all; }
+.mois-source { border-bottom: 1px solid currentColor; margin-top: 8px; }
+.mois-hero > img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.mois-page h2 { margin: 42px 0 20px; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.055em; }
+.mois-cases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.mois-case { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(18px, 2vw, 30px); border: 1px solid var(--line); border-radius: 12px; }
+.mois-case:hover, .mois-case:focus-visible { border-color: var(--ink); }
+.mois-case > img { box-sizing: content-box; padding: 10px; border-radius: 10px; background: #cbe1d9; }
+.mois-case:nth-child(2) > img { background: #e3e5d1; }
+.mois-case:nth-child(3) > img { background: #e4eafa; }
+.mois-case h3 { margin: 24px 0 6px; font-size: clamp(1.18rem, 1.8vw, 1.55rem); letter-spacing: -.045em; }
+.mois-question { margin: 0; line-height: 1.65; min-height: 3.3em; word-break: keep-all; }
+.mois-case dl { padding-block: 12px; width: 100%; border-block: 1px solid var(--line); }
+.mois-case dl div { display: grid; grid-template-columns: 3em 1fr; padding: 4px 0; font-size: .9rem; }
+.mois-case dt { color: var(--muted); }
+.mois-case dd { margin: 0; font-weight: 650; }
+.mois-example { margin: 0 0 24px; font-size: .93rem; }
+.mois-case strong { margin-top: auto; width: 100%; display: flex; justify-content: space-between; }
+.project-card[data-project="mois"] .project-card-preview img { object-fit: cover; object-position: center; }
+@media (max-width: 760px) {
+  .mois-hero, .mois-cases { grid-template-columns: 1fr; }
+  .mois-hero { padding-block: 28px 34px; }
+  .mois-question { min-height: 0; }
+  .architecture-scroll:has([id^="flowchart-stage0-"]) .architecture-canvas { min-width: 670px; }
+  .architecture-scroll:has([id^="flowchart-stage0-"]) { overflow-x: auto; }
+}
