@@ -1,3 +1,4 @@
+import { caseStudies } from '../data/caseStudies'
 import { Link } from 'react-router-dom'
 import { ministryCases, ministryCollection } from '../data/projects'
 import '../styles/ministry.css'
@@ -17,15 +18,24 @@ export default function MinistryPage() {
     </header>
     <section aria-labelledby="mois-cases">
       <h2 id="mois-cases">인턴 프로젝트</h2>
-      <div className="mois-cases">{ministryCases.map(task =>
+      <div className="mois-cases">{ministryCases.map(task => {
+        const study = caseStudies[task.slug]
+        const screen = study.figures.find(figure => figure.id === study.overviewFigure)
+        return (
         <Link className="mois-case" key={task.slug} to={'/projects/mois/' + task.slug}>
           <img src={assets + task.icon + '.svg'} width="30" height="30" alt="" />
           <h3>{task.name}</h3><p className="mois-question">{task.question}</p>
+          {screen?.kind === 'image' && (
+            <div className="mois-screen">
+              <img src={import.meta.env.BASE_URL + screen.image} alt={screen.title} />
+            </div>
+          )}
           <dl><div><dt>입력</dt><dd>{task.input}</dd></div><div><dt>결과</dt><dd>{task.output}</dd></div></dl>
           <p className="mois-example">{task.example}</p>
           <strong>설계와 시연 결과 보기 <span aria-hidden="true">→</span></strong>
         </Link>
-      )}</div>
+        )
+      })}</div>
     </section>
   </article>
 }

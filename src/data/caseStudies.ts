@@ -52,6 +52,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     "decisions": [
       {
         "title": "공문과 의안원문의 역할",
+        "figure": "summary-progress",
         "basis": "design",
         "situation": "공문 한 장만 읽으면 무엇이 바뀌는지 알기 어렵고, 개정안 원문만 읽으면 의견 제출기한을 놓칠 수 있습니다.",
         "reason": "필드마다 근거가 있는 문서가 다르므로, 기한 추출과 개정 내용 요약을 분리해야 합니다.",
@@ -101,7 +102,32 @@ export const caseStudies: Record<string, CaseStudy> = {
         "detail": "담당자가 원문과 대조해 확정"
       }
     ],
+    "overviewFigure": "summary-result",
     "figures": [
+      {
+        "id": "summary-result",
+        "kind": "image",
+        "image": "assets/mois/summary-result.png",
+        "title": "의견조회 요약 결과",
+        "alt": "의견조회 요약 결과 화면. 빈 검토 양식 한 개를 제외하고 법령안 한 건의 요약을 완료했습니다. 미리보기에서 내용을 확인한 뒤 엑셀로 내려받을 수 있습니다.",
+        "caption": "빈 검토 양식 한 개를 제외하고 법령안 한 건의 요약을 완료했습니다. 미리보기에서 내용을 확인한 뒤 엑셀로 내려받을 수 있습니다. (중간보고 16쪽)",
+        "source": {
+          "title": "화면 HTML",
+          "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/law-summary/templates/index.html"
+        }
+      },
+      {
+        "id": "summary-progress",
+        "kind": "image",
+        "image": "assets/mois/summary-progress.png",
+        "title": "첨부자료 분석 진행 상황",
+        "alt": "첨부자료 분석 진행 상황 화면. 처리 중인 공문과 첨부파일, 경과 시간과 완료 건수를 표시합니다.",
+        "caption": "처리 중인 공문과 첨부파일, 경과 시간과 완료 건수를 표시합니다. (중간보고 16쪽)",
+        "source": {
+          "title": "화면 HTML",
+          "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/law-summary/templates/index.html"
+        }
+      },
       {
         "id": "demo",
         "kind": "table",
@@ -167,6 +193,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       {
         "title": "분류 확률과 판단 근거",
+        "figure": "review-trace",
         "basis": "design",
         "situation": "분류모델은 조문의 규제 확률을 주지만 어느 기준이 적용되는지 설명하기 어렵습니다. LLM의 해석과 확률이 엇갈리는 사례도 있습니다.",
         "reason": "담당자는 결론뿐 아니라 어느 근거로 결론을 냈는지, 어느 사례를 직접 봐야 하는지 알아야 합니다.",
@@ -200,7 +227,32 @@ export const caseStudies: Record<string, CaseStudy> = {
         "detail": "담당자가 원문과 대조해 확정"
       }
     ],
+    "overviewFigure": "review-result",
     "figures": [
+      {
+        "id": "review-result",
+        "kind": "image",
+        "image": "assets/mois/review-result.png",
+        "title": "현행 조문과 가상 개정안 비교",
+        "alt": "현행 조문과 가상 개정안 비교 화면. 구제신청 기한이 3개월에서 1개월로 바뀐 부분과 심사 의견, 담당자가 확인할 판단기준을 한 화면에 표시합니다.",
+        "caption": "구제신청 기한이 3개월에서 1개월로 바뀐 부분과 심사 의견, 담당자가 확인할 판단기준을 한 화면에 표시합니다. (중간보고 34쪽)",
+        "source": {
+          "title": "판단 과정 코드",
+          "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/patches/two_agent_workflow.py"
+        }
+      },
+      {
+        "id": "review-trace",
+        "kind": "image",
+        "image": "assets/mois/review-trace.png",
+        "title": "조문별 판단 경로",
+        "alt": "조문별 판단 경로 화면. 시연 조문의 분류 확률은 14%였습니다. 화면에서 변경 방향과 AI 심사 의견이 최종 결과에 반영된 경로를 따라갈 수 있습니다.",
+        "caption": "시연 조문의 분류 확률은 14%였습니다. 화면에서 변경 방향과 AI 심사 의견이 최종 결과에 반영된 경로를 따라갈 수 있습니다. (중간보고 36쪽)",
+        "source": {
+          "title": "판단 과정 코드",
+          "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawjudge/patches/two_agent_workflow.py"
+        }
+      },
       {
         "id": "demo",
         "kind": "table",
@@ -327,7 +379,32 @@ export const caseStudies: Record<string, CaseStudy> = {
         "detail": "담당자가 원문과 대조해 확정"
       }
     ],
+    "overviewFigure": "lookup-progress",
     "figures": [
+      {
+        "id": "lookup-progress",
+        "kind": "image",
+        "image": "assets/mois/lookup-progress.png",
+        "title": "현행 조문 일괄 조회",
+        "alt": "현행 조문 일괄 조회 화면. 시연 목록 29건 중 7건을 처리한 시점입니다. 현재 조회 중인 행과 예상 남은 시간을 함께 보여줍니다.",
+        "caption": "시연 목록 29건 중 7건을 처리한 시점입니다. 현재 조회 중인 행과 예상 남은 시간을 함께 보여줍니다. (중간보고 50쪽)",
+        "source": {
+          "title": "화면 HTML",
+          "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawgo/web/templates/index.html"
+        }
+      },
+      {
+        "id": "lookup-result",
+        "kind": "image",
+        "image": "assets/mois/lookup-result.png",
+        "title": "정비한 엑셀 내려받기",
+        "alt": "정비한 엑셀 내려받기 화면. 시연 목록 29건의 처리가 끝난 화면입니다. 법령별 본문과 수정사항을 원래 양식에 반영한 파일을 내려받습니다.",
+        "caption": "시연 목록 29건의 처리가 끝난 화면입니다. 법령별 본문과 수정사항을 원래 양식에 반영한 파일을 내려받습니다. (중간보고 50쪽)",
+        "source": {
+          "title": "화면 HTML",
+          "url": "https://github.com/JM-KIMM/mois-legal-ai/blob/adf1486731ceffe5a339769b20781db48e783042/lawgo/web/templates/index.html"
+        }
+      },
       {
         "id": "demo",
         "kind": "table",
