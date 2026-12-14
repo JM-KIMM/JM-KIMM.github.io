@@ -1,3 +1,4 @@
+import { projectText } from './projectText'
 import { Link } from 'react-router-dom'
 import { caseStudies } from '../data/caseStudies'
 import type { Project } from '../data/projects'
@@ -22,12 +23,12 @@ export default function ProjectCard({ project, index, compact = false, tabIndex 
         </div>
       </div>
       <div className="project-card-body">
-        <p className="eyebrow">{project.eyebrow}</p>
-        <h3>{project.shortTitle}</h3>
+        <p className="eyebrow">{projectText(project.eyebrow)}</p>
+        <h3>{projectText(project.shortTitle)}</h3>
         {cardLine && <p className="project-card-line">{cardLine}</p>}
         <div className="project-card-info">
-          <div><small>MY PART</small><b>{project.ownership}</b></div>
-          <div><small>{project.rank ? 'RESULT' : project.metricLabel}</small><b>{project.rank ?? project.metric}</b></div>
+          <div><small>MY PART</small><b>{projectText(project.ownership)}</b></div>
+          <div><small>{project.rank ? 'RESULT' : project.metricLabel}</small><b>{projectText(project.rank ?? project.metric)}</b></div>
         </div>
       </div>
     </Link>

@@ -1,3 +1,4 @@
+import { projectText } from './projectText'
 import { useId } from 'react'
 import type { CaseFigure } from '../data/caseStudies'
 
@@ -18,14 +19,14 @@ export default function ProjectFigure({ figure, eager = false }: { figure: CaseF
             <table>
               <caption>{figure.title}</caption>
               <thead><tr>{figure.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
-              <tbody>{figure.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th key={index} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody>
+              <tbody>{figure.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th key={index} scope="row">{projectText(cell)}</th> : <td key={index}>{projectText(cell)}</td>)}</tr>)}</tbody>
             </table>
           </div>
-          <p className="detail-table-note">{figure.note}</p>
+          <p className="detail-table-note">{projectText(figure.note)}</p>
         </>
       )}
       <figcaption id={captionId}>
-        <div>{figure.kind === 'image' && <strong>{figure.title}</strong>}<p>{figure.caption}</p></div>
+        <div>{figure.kind === 'image' && <strong>{figure.title}</strong>}<p>{projectText(figure.caption)}</p></div>
         <a href={contentHref(figure.source.url)} target="_blank" rel="noreferrer">{figure.source.title} <span aria-hidden="true">↗</span></a>
       </figcaption>
     </figure>

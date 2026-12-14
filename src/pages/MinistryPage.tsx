@@ -10,7 +10,7 @@ export default function MinistryPage() {
       <div>
         <p className="eyebrow">행정안전부 데이터정보화담당관 · 청년인턴</p>
         <h1>법령 업무의<br />세 가지 자동화</h1>
-        <p>의견조회 공문에서 회신 기한을 찾고, 개정 조문에서 달라진 의무를 읽고, 지자체 목록에서 현행 조문을 확인하는 일. 담당자가 원문과 근거를 함께 검토할 수 있도록 세 가지 도구로 풀었습니다.</p>
+        <p>공문 요약부터 규제심사와 조문 조회까지, 담당자가 결과를 원문과 대조할 수 있도록 설계했습니다. 문서를 읽지 못하거나 판단 근거가 부족하면 그 이유를 남겨 다시 확인할 수 있게 했습니다.</p>
         <a className="mois-source" href={ministryCollection.github} target="_blank" rel="noreferrer">공개 구현 코드 ↗</a>
       </div>
       <img src={assets + 'cover.svg'} alt={ministryCollection.previewAlt} width="760" height="450" />

@@ -1,3 +1,4 @@
+import { projectText } from '../components/projectText'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import VideoEmbed from '../components/VideoEmbed'
@@ -54,21 +55,21 @@ function ProjectDetail({ project, index }: { project: Project; index: number }) 
     <header className="detail-hero">
       <div className="detail-topline"><Link to={isMinistry ? '/projects/mois' : '/projects'}>← {isMinistry ? '행정안전부 인턴 과제' : '프로젝트 목록'}</Link><span>{isMinistry ? `과제 ${taskIndex + 1} / ${ministryCases.length}` : `${String(index + 1).padStart(2, '0')} / ${String(portfolioProjects.length).padStart(2, '0')}`}</span></div>
       <div className="detail-title-wrap"><p className="detail-eyebrow">{project.type === 'Research' ? '연구' : '프로젝트'} · {project.shortTitle}</p><h1>{project.detailTitle}</h1></div>
-      <p className="detail-lede">{study.lede}</p>
+      <p className="detail-lede">{projectText(study.lede)}</p>
       <div className="detail-links" aria-label="프로젝트 관련 자료">
         <a href={project.github} target="_blank" rel="noreferrer">{project.hasImplementation ? 'GitHub' : '연구 소개'} ↗</a>
         {study.resources.map(resource => <SourceLink key={resource.url} source={resource} />)}
         {project.videoId && <button type="button" onClick={() => scrollToSection('detail-demo')}>시연 영상 ↓</button>}
       </div>
-      <dl className="detail-meta"><div><dt>기간</dt><dd>{project.period}</dd></div>{project.team && <div><dt>팀 구성</dt><dd>{project.team}</dd></div>}{project.role && <div><dt>역할</dt><dd>{project.role}</dd></div>}</dl>
-      <div className="detail-ownership"><span>담당 업무</span><p>{study.ownershipNote}</p></div>
+      <dl className="detail-meta"><div><dt>기간</dt><dd>{projectText(project.period)}</dd></div>{project.team && <div><dt>팀 구성</dt><dd>{project.team}</dd></div>}{project.role && <div><dt>역할</dt><dd>{projectText(project.role)}</dd></div>}</dl>
+      <div className="detail-ownership"><span>담당 업무</span><p>{projectText(study.ownershipNote)}</p></div>
     </header>
     <div className="case-layout">
       <aside className="detail-toc"><p>프로젝트 목차</p><nav aria-label="프로젝트 목차">{sections.map(([id, title], i) => <button key={id} type="button" aria-current={activeSection === id ? 'location' : undefined} onClick={() => scrollToSection(id)}><span>0{i + 1}</span>{title}</button>)}</nav></aside>
       <div className="case-content">
         <section id="overview" className="detail-section" aria-label="프로젝트 개요">
           <SectionHeading number="01" title="프로젝트 개요" />
-          <p className="detail-problem">{study.problem}</p><div className="detail-result-strip"><span>결과</span><p>{study.result}</p></div>
+          <p className="detail-problem">{projectText(study.problem)}</p><div className="detail-result-strip"><span>결과</span><p>{projectText(study.result)}</p></div>
           {project.videoId && !study.followUp ? <Demo project={project} /> : overview && visibleFigure(overview) ? <ProjectFigure figure={overview} eager /> : null}
         </section>
         <section id="architecture" className="detail-section" aria-label={sections[1][1]}>
@@ -82,11 +83,11 @@ function ProjectDetail({ project, index }: { project: Project; index: number }) 
             return <section className="detail-decision" key={decision.title}>
               <header><span>{String(i + 1).padStart(2, '0')}</span><h3>{decision.title}</h3></header>
               <div className="detail-decision-body">
-                <div><h4>{decision.basis === 'experiment' ? '실험에서 확인한 문제' : '문제와 제약 조건'}</h4><p>{decision.situation}</p></div>
-                <div className="detail-reason"><h4>이 방법을 선택한 이유</h4><p>{decision.reason}</p><SourceLink source={decision.source} /></div>
-                <div><h4>해결 방법</h4><p>{decision.approach}</p></div>
-                <div className="detail-outcome"><h4>확인한 결과</h4><p>{decision.outcome}</p></div>
-                <details className="detail-implementation"><summary>세부 구현 내용</summary><ul>{decision.implementation.map(item => <li key={item}>{item}</li>)}</ul></details>
+                <div><h4>{decision.basis === 'experiment' ? '실험에서 확인한 문제' : '문제와 제약 조건'}</h4><p>{projectText(decision.situation)}</p></div>
+                <div className="detail-reason"><h4>이 방법을 선택한 이유</h4><p>{projectText(decision.reason)}</p><SourceLink source={decision.source} /></div>
+                <div><h4>해결 방법</h4><p>{projectText(decision.approach)}</p></div>
+                <div className="detail-outcome"><h4>확인한 결과</h4><p>{projectText(decision.outcome)}</p></div>
+                <details className="detail-implementation"><summary>세부 구현 내용</summary><ul>{decision.implementation.map(item => <li key={item}>{projectText(item)}</li>)}</ul></details>
                 {figure && <ProjectFigure figure={figure} />}
               </div>
             </section>
@@ -94,10 +95,10 @@ function ProjectDetail({ project, index }: { project: Project; index: number }) 
         </section>
         <section id="results" className="detail-section" aria-label="검증과 결과">
           <SectionHeading number="04" title="검증과 결과" />
-          <p className="detail-result-text">{study.result}</p><p className="detail-verification">{study.verification}</p>
+          <p className="detail-result-text">{projectText(study.reflection || study.result)}</p><p className="detail-verification">{projectText(study.verification)}</p>
           {remainingFigures.map(figure => <ProjectFigure key={figure.id} figure={figure} />)}
           {study.followUp && <Demo project={project} followUp={study.followUp} />}
-          {study.scopeNote && <div className="detail-scope"><h3>공개 자료 범위</h3><p>{study.scopeNote}</p></div>}
+          {study.scopeNote && <div className="detail-scope"><h3>공개 자료 범위</h3><p>{projectText(study.scopeNote)}</p></div>}
           <div className="detail-result-resources">{study.resources.map(resource => <SourceLink key={resource.url} source={resource} />)}</div>
         </section>
       </div>

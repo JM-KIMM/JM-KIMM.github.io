@@ -1,3 +1,4 @@
+import { projectText } from './projectText'
 import { memo, useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import type { CaseStudy } from '../data/caseStudies'
@@ -77,7 +78,7 @@ export default function ProjectArchitecture({ slug, architecture, study }: { slu
   return (
     <figure className="architecture-review" data-architecture={slug} aria-labelledby={captionId}>
       <figcaption className="architecture-caption">
-        <div><p className="architecture-basis">{architecture.basis}</p><h3 id={captionId}>{architecture.title}</h3><p>{architecture.description}</p></div>
+        <div><p className="architecture-basis">{architecture.basis}</p><h3 id={captionId}>{architecture.title}</h3><p>{projectText(architecture.description)}</p></div>
         <div className="architecture-actions">
           <Link to={`/projects/${slug}/architecture`} target="_blank" rel="noreferrer">크게 보기 ↗</Link>
           <a href={contentHref(`assets/architectures/${slug}.download.svg`)} download={`${slug}.svg`}>SVG 저장 ↓</a>
@@ -95,11 +96,11 @@ export default function ProjectArchitecture({ slug, architecture, study }: { slu
           {architecture.focus.map((item, index) => <button key={item.node} type="button" aria-pressed={selected === index} aria-controls={reasonId} onClick={() => setSelected(index)}><span>{index + 1}</span>{item.label}</button>)}
         </div>
         <div id={reasonId} className="architecture-reason-content" aria-live="polite">
-          <h4>{focus.label}</h4><p>{focus.reason ?? decision.reason}</p>
+          <h4>{focus.label}</h4><p>{projectText(focus.reason ?? decision.reason)}</p>
           <a className="detail-source" href={contentHref(source.url)} target="_blank" rel="noreferrer">{source.title} ↗</a>
         </div>
       </div>
-      <div className="architecture-evidence"><p>{architecture.note}</p><div>{architecture.sources.map(item => <a key={item.url} className="detail-source" href={contentHref(item.url)} target="_blank" rel="noreferrer">{item.title} ↗</a>)}</div></div>
+      <div className="architecture-evidence"><p>{projectText(architecture.note)}</p><div>{architecture.sources.map(item => <a key={item.url} className="detail-source" href={contentHref(item.url)} target="_blank" rel="noreferrer">{item.title} ↗</a>)}</div></div>
     </figure>
   )
 }
